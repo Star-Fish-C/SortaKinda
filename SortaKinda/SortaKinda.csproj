@@ -4,11 +4,11 @@
     </PropertyGroup>
 
     <PropertyGroup>
-        <Author>MidoriKami</Author>
-        <Name>SortaKinda</Name>
+        <Author>Star-Fish-C / MidoriKami</Author>
+        <Name>SortaKinda CN</Name>
         <Punchline>完全自定义你的背包整理方式</Punchline>
         <Description>按你的喜好整理背包，并保持背包有序</Description>
-        <RepoUrl>https://github.com/MidoriKami/SortaKinda</RepoUrl>
+        <RepoUrl>https://github.com/Star-Fish-C/SortaKinda</RepoUrl>
         <Tags>utility</Tags>
         <AcceptsFeedback>false</AcceptsFeedback>
     </PropertyGroup>

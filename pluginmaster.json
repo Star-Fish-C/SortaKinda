@@ -1,0 +1,21 @@
+[
+  {
+    "Author": "Star-Fish-C / MidoriKami",
+    "Name": "SortaKinda CN",
+    "InternalName": "SortaKinda",
+    "AssemblyVersion": "3.0.2.8",
+    "Description": "按你的喜好整理背包，并保持背包有序。",
+    "Punchline": "完全自定义你的背包整理方式",
+    "RepoUrl": "https://github.com/Star-Fish-C/SortaKinda",
+    "DownloadLinkInstall": "https://github.com/Star-Fish-C/SortaKinda/releases/download/v3.0.2.8-cn1/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/Star-Fish-C/SortaKinda/releases/download/v3.0.2.8-cn1/latest.zip",
+    "DownloadLinkTesting": "https://github.com/Star-Fish-C/SortaKinda/releases/download/v3.0.2.8-cn1/latest.zip",
+    "ApplicableVersion": "any",
+    "DalamudApiLevel": 15,
+    "Tags": [
+      "utility",
+      "inventory",
+      "chinese"
+    ]
+  }
+]
