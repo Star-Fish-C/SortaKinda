@@ -87,35 +87,6 @@ SortaKinda 可以让你按自己的习惯整理背包，不再依赖游戏内 `/
 - 汉化规则配置弹窗中的主要文本
 - 汉化插件简介和命令帮助文本
 
-## 构建说明
-
-构建此插件需要：
-
-- .NET SDK
-- 可访问 NuGet 和 Dalamud NuGet 源
-- 本机存在 Dalamud 开发文件目录
-
-如果使用代理，可以在 PowerShell 中设置：
-
-```powershell
-$env:HTTP_PROXY="http://127.0.0.1:7890"
-$env:HTTPS_PROXY="http://127.0.0.1:7890"
-```
-
-然后执行：
-
-```powershell
-dotnet restore
-dotnet build SortaKinda.sln -c Release
-```
-
-如果出现类似下面的错误：
-
-```text
-Dalamud installation not found at ...\XIVLauncher\addon\Hooks\dev\
-```
-
-说明当前电脑缺少 Dalamud 开发文件。需要在安装并运行过 XIVLauncher/Dalamud 的电脑上构建，或通过 `DALAMUD_HOME` 指定包含 `Dalamud.dll` 的目录。
 
 ## 上游项目
 
