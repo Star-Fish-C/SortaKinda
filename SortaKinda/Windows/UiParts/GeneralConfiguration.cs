@@ -11,31 +11,31 @@ public static class GeneralConfiguration {
 		var config = System.SystemConfiguration;
 		using var spacing = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, new Vector2(6.0f, 6.0f));
 
-		ImGui.Text("Sorting Triggers");
+		ImGui.Text(Loc.T("Config.SortingTriggers"));
 		ImGui.Separator();
 
-		var configChanged = ImGui.Checkbox("Sort on Item Added", ref config.SortOnItemAdded);
-		configChanged |= ImGui.Checkbox("Sort on Item Removed", ref config.SortOnItemRemoved);
-		configChanged |= ImGui.Checkbox("Sort on Item Changed", ref config.SortOnItemChanged);
-		configChanged |= ImGui.Checkbox("Sort on Item Moved", ref config.SortOnItemMoved);
-		configChanged |= ImGui.Checkbox("Sort on Item Merged", ref config.SortOnItemMerged);
-		configChanged |= ImGui.Checkbox("Sort on Item Split", ref config.SortOnItemSplit);
-		configChanged |= ImGui.Checkbox("Sort on Zone Changed", ref config.SortOnZoneChange);
-		configChanged |= ImGui.Checkbox("Sort on Job Changed", ref config.SortOnJobChange);
-		configChanged |= ImGui.Checkbox("Sort on Login", ref config.SortOnLogin);
-		configChanged |= ImGui.Checkbox("Sort on Config Changed", ref config.SortOnConfigChange);
+		var configChanged = ImGui.Checkbox(Loc.T("Config.SortOnItemAdded"), ref config.SortOnItemAdded);
+		configChanged |= ImGui.Checkbox(Loc.T("Config.SortOnItemRemoved"), ref config.SortOnItemRemoved);
+		configChanged |= ImGui.Checkbox(Loc.T("Config.SortOnItemChanged"), ref config.SortOnItemChanged);
+		configChanged |= ImGui.Checkbox(Loc.T("Config.SortOnItemMoved"), ref config.SortOnItemMoved);
+		configChanged |= ImGui.Checkbox(Loc.T("Config.SortOnItemMerged"), ref config.SortOnItemMerged);
+		configChanged |= ImGui.Checkbox(Loc.T("Config.SortOnItemSplit"), ref config.SortOnItemSplit);
+		configChanged |= ImGui.Checkbox(Loc.T("Config.SortOnZoneChanged"), ref config.SortOnZoneChange);
+		configChanged |= ImGui.Checkbox(Loc.T("Config.SortOnJobChanged"), ref config.SortOnJobChange);
+		configChanged |= ImGui.Checkbox(Loc.T("Config.SortOnLogin"), ref config.SortOnLogin);
+		configChanged |= ImGui.Checkbox(Loc.T("Config.SortOnConfigChanged"), ref config.SortOnConfigChange);
 
 		ImGuiHelpers.ScaledDummy(10.0f);
-		ImGui.Text("Advanced");
+		ImGui.Text(Loc.T("Config.Advanced"));
 		ImGui.Separator();
 
-		configChanged |= ImGui.Checkbox("Enable Advanced Logging", ref config.EnableSortLogging);
+		configChanged |= ImGui.Checkbox(Loc.T("Config.EnableAdvancedLogging"), ref config.EnableSortLogging);
 
 		ImGuiHelpers.ScaledDummy(10.0f);
-		ImGui.Text("Unassigned Slot Ordering");
+		ImGui.Text(Loc.T("Config.UnassignedSlotOrdering"));
 		ImGui.Separator();
 
-		configChanged |= ImGui.Checkbox("Enable", ref config.EnableUnassignedOrdering);
+		configChanged |= ImGui.Checkbox(Loc.T("Action.Enable"), ref config.EnableUnassignedOrdering);
 		configChanged |= DrawOrderingCombo(config);
 		configChanged |= DrawOrderingReverseButton(config);
 

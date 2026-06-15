@@ -10,7 +10,7 @@ namespace SortaKinda.Windows;
 public class ConfigWindow : Window {
 	internal static InventoryType SelectedInventory = InventoryType.Inventory1;
 
-	public ConfigWindow() : base("SortaKinda Configuration") {
+	public ConfigWindow() : base(Loc.T("Window.Config")) {
 		SizeConstraints = new WindowSizeConstraints {
 			MinimumSize = new Vector2(725.0f, 650.0f),
 			MaximumSize = new Vector2(float.MaxValue, 650.0f),
@@ -29,7 +29,7 @@ public class ConfigWindow : Window {
 	}
 
 	private static void DrawRuleSetTab() {
-		using var ruleSetTab = ImRaii.TabItem("Rule Sets");
+		using var ruleSetTab = ImRaii.TabItem(Loc.T("Tab.RuleSets"));
 		if (!ruleSetTab) return;
 
 		ImGui.Spacing();
@@ -41,7 +41,7 @@ public class ConfigWindow : Window {
 	}
 
 	private static void DrawSlotSetTab() {
-		using var slotSetTab = ImRaii.TabItem("Slot Sets");
+		using var slotSetTab = ImRaii.TabItem(Loc.T("Tab.SlotSets"));
 		if (!slotSetTab) return;
 
 		ImGui.Spacing();
@@ -53,7 +53,7 @@ public class ConfigWindow : Window {
 	}
 
 	private static void DrawOptionsTab() {
-		using var optionsTab = ImRaii.TabItem("Options");
+		using var optionsTab = ImRaii.TabItem(Loc.T("Tab.Options"));
 		if (!optionsTab) return;
 
 		ImGui.Spacing();

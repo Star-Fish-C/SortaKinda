@@ -2,7 +2,7 @@
 
 namespace SortaKinda.Windows;
 
-public class FilterSelectWindow() : SelectionWindowBase<FilteringRuleBase>("Filtering Rule Selection") {
+public class FilterSelectWindow() : SelectionWindowBase<FilteringRuleBase>(Loc.T("Window.FilterSelection")) {
 
 	protected override string GetLabelForOption(FilteringRuleBase option)
 		=> option.Label;

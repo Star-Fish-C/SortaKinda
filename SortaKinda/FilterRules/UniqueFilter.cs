@@ -4,7 +4,7 @@ namespace SortaKinda.FilterRules;
 
 public class UniqueFilter : FilteringRuleBase {
 	public override string Label
-		=> "Unique";
+		=> Loc.T("Filter.Unique");
 
 	protected override unsafe bool EvaluateItem(InventoryItem* item)
 		=> item->IsUnique;

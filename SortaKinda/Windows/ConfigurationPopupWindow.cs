@@ -33,7 +33,7 @@ public class ConfigurationPopupWindow : Window {
 			}
 		}
 
-		if (ImGui.Button("Save & Close", ImGui.GetContentRegionAvail())) {
+		if (ImGui.Button(Loc.T("Action.SaveAndClose"), ImGui.GetContentRegionAvail())) {
 			IsOpen = false;
 		}
 	}

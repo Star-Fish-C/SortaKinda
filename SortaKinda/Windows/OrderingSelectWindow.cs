@@ -2,7 +2,7 @@
 
 namespace SortaKinda.Windows;
 
-public class OrderingSelectWindow() : SelectionWindowBase<OrderingRuleBase>("Ordering Rule Selection") {
+public class OrderingSelectWindow() : SelectionWindowBase<OrderingRuleBase>(Loc.T("Window.OrderingSelection")) {
 
 	protected override string GetLabelForOption(OrderingRuleBase option)
 		=> option.Label;

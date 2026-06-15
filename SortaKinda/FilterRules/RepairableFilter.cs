@@ -4,7 +4,7 @@ namespace SortaKinda.FilterRules;
 
 public class RepairableFilter : FilteringRuleBase {
 	public override string Label
-		=> "Repairable";
+		=> Loc.T("Filter.Repairable");
 
 	protected override unsafe bool EvaluateItem(InventoryItem* item)
 		=> item->IsRepairable;

@@ -6,8 +6,8 @@
     <PropertyGroup>
         <Author>MidoriKami</Author>
         <Name>SortaKinda</Name>
-        <Punchline>Total customization of your inventory</Punchline>
-        <Description>Sort your inventory however you want and keep it sorted</Description>
+        <Punchline>完全自定义你的背包整理方式</Punchline>
+        <Description>按你的喜好整理背包，并保持背包有序</Description>
         <RepoUrl>https://github.com/MidoriKami/SortaKinda</RepoUrl>
         <Tags>utility</Tags>
         <AcceptsFeedback>false</AcceptsFeedback>

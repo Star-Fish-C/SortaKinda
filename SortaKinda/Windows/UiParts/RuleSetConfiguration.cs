@@ -35,7 +35,7 @@ public static class RuleSetConfiguration {
 		var importButtonSize = new Vector2(ImGui.GetContentRegionAvail().X * 2.5f / 10.0f - ImGui.GetStyle().ItemSpacing.X * 2.0f / 3.0f, ImGui.GetContentRegionAvail().Y);
 
 		ImGui.SetCursorPosY(ImGui.GetContentRegionMax().Y - 22.0f * ImGuiHelpers.GlobalScale - ImGui.GetStyle().ItemSpacing.Y);
-		if (ImGui.Button("Add Rule Set", addButtonSize)) {
+		if (ImGui.Button(Loc.T("Action.AddRuleSet"), addButtonSize)) {
 			var adjustedHue = 0.07f * config.RuleSets.Count;
 			var hsvaColor = new ColorHelpers.HsvaColor(adjustedHue, 1.0f, 1.0f, 1.0f);
 
@@ -51,7 +51,7 @@ public static class RuleSetConfiguration {
 		}
 
 		if (ImGui.IsItemHovered()) {
-			ImGui.SetTooltip("Import Ruleset(s) from Clipboard");
+			ImGui.SetTooltip(Loc.T("Tooltip.ImportRuleSets"));
 		}
 
 		ImGui.SameLine();
@@ -60,7 +60,7 @@ public static class RuleSetConfiguration {
 		}
 
 		if (ImGui.IsItemHovered()) {
-			ImGui.SetTooltip("Export Ruleset(s) to Clipboard");
+			ImGui.SetTooltip(Loc.T("Tooltip.ExportRuleSets"));
 		}
 	}
 
@@ -77,7 +77,7 @@ public static class RuleSetConfiguration {
 
 		ImGui.SetCursorPosY(ImGui.GetContentRegionMax().Y - 24.0f * ImGuiHelpers.GlobalScale - ImGui.GetStyle().ItemSpacing.Y);
 		using (ImRaii.Disabled(!Services.KeyState.DeleteKeybindPressed)) {
-			if (ImGui.Button("Delete", ImGui.GetContentRegionAvail())) {
+			if (ImGui.Button(Loc.T("Action.Delete"), ImGui.GetContentRegionAvail())) {
 				config.RuleSets.Remove(selectedRuleSet);
 				selectedRuleSet = null;
 
@@ -93,7 +93,7 @@ public static class RuleSetConfiguration {
 		}
 
 		if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled) && !Services.KeyState.DeleteKeybindPressed) {
-			ImGui.SetTooltip("Hold Control + Shift to enable button.");
+			ImGui.SetTooltip(Loc.T("Tooltip.DeleteRequiresModifier"));
 		}
 	}
 
@@ -138,7 +138,7 @@ public static class RuleSetConfiguration {
 	private static void DrawRuleSetConfiguration() {
 		if (System.SystemConfiguration is not { } config) return;
 
-		ImGuiHelpers.CenteredText("Rule Set Configuration");
+		ImGuiHelpers.CenteredText(Loc.T("RuleSet.Configuration"));
 
 		ImGui.SameLine();
 		ImGui.SetCursorPosX(ImGui.GetContentRegionMax().X - 24.0f * ImGuiHelpers.GlobalScale);
@@ -150,7 +150,7 @@ public static class RuleSetConfiguration {
 		if (ImGui.IsItemHovered()) {
 			using (ImRaii.Tooltip())
 			using (ImRaii.TextWrapPos(ImGui.GetFontSize() * 36.0f)) {
-				ImGui.Text("SortaKinda allows you to define 'Rule Sets' which will define what items are allowed/disallowed and in what order.");
+				ImGui.Text(Loc.T("RuleSet.Help"));
 			}
 		}
 
@@ -159,33 +159,33 @@ public static class RuleSetConfiguration {
 
 		if (selectedRuleSet is null) {
 			ImWidget.TextCenteredMultiline(KnownColor.Orange.Vector(),
-				"Select or Create a Rule Set on the left"
+				Loc.T("RuleSet.SelectOrCreate")
 			);
 			return;
 		}
 
-		DrawConfigLabel("Rule Set Name");
+		DrawConfigLabel(Loc.T("RuleSet.Name"));
 		ImGui.InputText("##Name", ref selectedRuleSet.Name, flags: ImGuiInputTextFlags.AutoSelectAll);
 
-		DrawConfigLabel("Color");
+		DrawConfigLabel(Loc.T("RuleSet.Color"));
 		ImGui.ColorEdit4("#Color",  ref selectedRuleSet.Color);
 
 		if (ImGui.IsItemDeactivatedAfterEdit()) {
 			config.Save();
 		}
 
-		DrawConfigLabel("Filter Mode");
+		DrawConfigLabel(Loc.T("RuleSet.FilterMode"));
 		var cursorPositon = ImGui.GetCursorPos();
 		var halfWidth = ImGui.GetContentRegionAvail().X / 2.0f - ImGui.GetStyle().ItemSpacing.X / 2.0f;
 
-		if (ImGui.RadioButton("Matches All", selectedRuleSet.RequireAll)) {
+		if (ImGui.RadioButton(Loc.T("RuleSet.MatchesAll"), selectedRuleSet.RequireAll)) {
 			selectedRuleSet.RequireAll = true;
 			config.Save();
 		}
 
 		ImGui.SameLine(cursorPositon.X + halfWidth);
 
-		if (ImGui.RadioButton("Matches Any", !selectedRuleSet.RequireAll)) {
+		if (ImGui.RadioButton(Loc.T("RuleSet.MatchesAny"), !selectedRuleSet.RequireAll)) {
 			selectedRuleSet.RequireAll = false;
 			config.Save();
 		}
@@ -203,7 +203,7 @@ public static class RuleSetConfiguration {
 	private static void DrawFilterConfigChild() {
 		if (selectedRuleSet is null) return;
 
-		ImGui.Text("Filter Rules");
+		ImGui.Text(Loc.T("RuleSet.FilterRules"));
 		ImGui.SameLine();
 		ImGui.SetCursorPosX(ImGui.GetContentRegionMax().X - 24.0f * ImGuiHelpers.GlobalScale);
 
@@ -214,14 +214,14 @@ public static class RuleSetConfiguration {
 		if (ImGui.IsItemHovered()) {
 			using (ImRaii.Tooltip())
 			using (ImRaii.TextWrapPos(ImGui.GetFontSize() * 24.0f)) {
-				ImGui.Text("Rules that define what items will be allowed or disallowed from filling a particular Rule Set's slots.");
+				ImGui.Text(Loc.T("RuleSet.FilterRulesHelp"));
 			}
 		}
 
 		ImGui.Spacing();
 		ImGui.Separator();
 
-		if (ImGui.Button("Add Filter Rule", new Vector2(ImGui.GetContentRegionAvail().X, 24.0f * ImGuiHelpers.GlobalScale))) {
+		if (ImGui.Button(Loc.T("Action.AddFilterRule"), new Vector2(ImGui.GetContentRegionAvail().X, 24.0f * ImGuiHelpers.GlobalScale))) {
 			if (System.WindowSystem.Windows.FirstOrDefault(window => window is FilterSelectWindow) is {} filterSelectWindow) {
 				filterSelectWindow.Collapsed = false;
 				filterSelectWindow.IsOpen = true;
@@ -247,8 +247,8 @@ public static class RuleSetConfiguration {
 
 		if (selectedRuleSet.FilterRules.Count is 0) {
 			ImWidget.TextCenteredMultiline(KnownColor.Orange.Vector(),
-				"No Filtering Rules Defined",
-				"At Least One Filter is Required"
+				Loc.T("RuleSet.NoFilteringRules"),
+				Loc.T("RuleSet.AtLeastOneFilterRequired")
 			);
 			return;
 		}
@@ -282,7 +282,7 @@ public static class RuleSetConfiguration {
 			ImGui.AlignTextToFramePadding();
 
 			using (ImRaii.PushColor(ImGuiCol.Text, filter.IsAllowed ? KnownColor.LimeGreen.Vector() : KnownColor.DarkOrange.Vector())) {
-				if (ImGui.Button(filter.IsAllowed ? "Allow" : "Disallow", new Vector2(ImGui.GetContentRegionAvail().X, 22.0f * ImGuiHelpers.GlobalScale))) {
+				if (ImGui.Button(filter.IsAllowed ? Loc.T("Action.Allow") : Loc.T("Action.Disallow"), new Vector2(ImGui.GetContentRegionAvail().X, 22.0f * ImGuiHelpers.GlobalScale))) {
 					filter.IsAllowed = !filter.IsAllowed;
 					System.SystemConfiguration.Save();
 				}
@@ -294,13 +294,13 @@ public static class RuleSetConfiguration {
 
 			ImGui.TableNextColumn();
 			using (ImRaii.Disabled(!filter.HasConfiguration)) {
-				if (ImGui.Button("Configure", new Vector2(ImGui.GetContentRegionAvail().X, 22.0f * ImGuiHelpers.GlobalScale))) {
+				if (ImGui.Button(Loc.T("Action.Configure"), new Vector2(ImGui.GetContentRegionAvail().X, 22.0f * ImGuiHelpers.GlobalScale))) {
 					if (System.WindowSystem.Windows.FirstOrDefault(window => window is ConfigurationPopupWindow) is ConfigurationPopupWindow popupConfigWindow) {
 						popupConfigWindow.DrawAction = filter.DrawConfiguration;
-						popupConfigWindow.WindowName = $"{filter.Label} Filter Configuration";
+						popupConfigWindow.WindowName = Loc.T("Window.FilterConfiguration", filter.Label);
 					}
 					else {
-						System.WindowSystem.AddWindow(new ConfigurationPopupWindow($"{filter.Label} Filter Configuration") {
+						System.WindowSystem.AddWindow(new ConfigurationPopupWindow(Loc.T("Window.FilterConfiguration", filter.Label)) {
 							DrawAction = filter.DrawConfiguration,
 						});
 					}
@@ -308,18 +308,18 @@ public static class RuleSetConfiguration {
 			}
 
 			if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled) && !filter.HasConfiguration) {
-				ImGui.SetTooltip("This rule is not configurable.");
+				ImGui.SetTooltip(Loc.T("Tooltip.RuleNotConfigurable"));
 			}
 
 			ImGui.TableNextColumn();
 			using (ImRaii.Disabled(!Services.KeyState.DeleteKeybindPressed)) {
-				if (ImGui.Button("Delete", new Vector2(ImGui.GetContentRegionAvail().X, 22.0f * ImGuiHelpers.GlobalScale))) {
+				if (ImGui.Button(Loc.T("Action.Delete"), new Vector2(ImGui.GetContentRegionAvail().X, 22.0f * ImGuiHelpers.GlobalScale))) {
 					filterToRemove = filter;
 				}
 			}
 
 			if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled) && !Services.KeyState.DeleteKeybindPressed) {
-				ImGui.SetTooltip("Hold Control + Shift to enable button.");
+				ImGui.SetTooltip(Loc.T("Tooltip.DeleteRequiresModifier"));
 			}
 		}
 
@@ -342,8 +342,8 @@ public static class RuleSetConfiguration {
 
 		if (selectedRuleSet.OrderingRules.Count is 0) {
 			ImWidget.TextCenteredMultiline(KnownColor.Orange.Vector(),
-				"No Ordering Rules Defined",
-				"Default behavior is alphabetical"
+				Loc.T("RuleSet.NoOrderingRules"),
+				Loc.T("RuleSet.DefaultAlphabetical")
 			);
 			return;
 		}
@@ -356,7 +356,7 @@ public static class RuleSetConfiguration {
 	private static void DrawOrderingModeConfig() {
 		if (selectedRuleSet is null) return;
 
-		ImGui.Text("Ordering Mode");
+		ImGui.Text(Loc.T("RuleSet.OrderingMode"));
 
 		ImGui.SameLine();
 		ImGui.SetCursorPosX(ImGui.GetContentRegionMax().X - 24.0f * ImGuiHelpers.GlobalScale);
@@ -368,14 +368,14 @@ public static class RuleSetConfiguration {
 		if (ImGui.IsItemHovered()) {
 			using (ImRaii.Tooltip())
 			using (ImRaii.TextWrapPos(ImGui.GetFontSize() * 36.0f)) {
-				ImGui.Text("When Enabled, fills the inventory slots from End to Beginning");
+				ImGui.Text(Loc.T("RuleSet.OrderingModeHelp"));
 			}
 		}
 
 		ImGui.Spacing();
 		ImGui.Separator();
 
-		if (ImGui.Checkbox("Reverse Fill", ref selectedRuleSet.ReverseFill)) {
+		if (ImGui.Checkbox(Loc.T("RuleSet.ReverseFill"), ref selectedRuleSet.ReverseFill)) {
 			System.SystemConfiguration.Save();
 		}
 		ImGuiHelpers.ScaledDummy(5.0f);
@@ -384,7 +384,7 @@ public static class RuleSetConfiguration {
 	private static void DrawOrderingRulesHeader() {
 		if (selectedRuleSet is null) return;
 
-		ImGui.Text("Ordering Rules");
+		ImGui.Text(Loc.T("RuleSet.OrderingRules"));
 		ImGui.SameLine();
 		ImGui.SetCursorPosX(ImGui.GetContentRegionMax().X - 24.0f * ImGuiHelpers.GlobalScale);
 
@@ -395,14 +395,14 @@ public static class RuleSetConfiguration {
 		if (ImGui.IsItemHovered()) {
 			using (ImRaii.Tooltip())
 			using (ImRaii.TextWrapPos(ImGui.GetFontSize() * 36.0f)) {
-				ImGui.Text("Rules that define what order items will fill a particular Rule Set's slots\nSubsequent rules are only evaluated as tiebreakers");
+				ImGui.Text(Loc.T("RuleSet.OrderingRulesHelp"));
 			}
 		}
 
 		ImGui.Spacing();
 		ImGui.Separator();
 
-		if (ImGui.Button("Add Ordering Rule", new Vector2(ImGui.GetContentRegionAvail().X, 24.0f * ImGuiHelpers.GlobalScale))) {
+		if (ImGui.Button(Loc.T("Action.AddOrderingRule"), new Vector2(ImGui.GetContentRegionAvail().X, 24.0f * ImGuiHelpers.GlobalScale))) {
 			if (System.WindowSystem.Windows.FirstOrDefault(window => window is OrderingSelectWindow) is {} orderingSelectWindow) {
 				orderingSelectWindow.Collapsed = false;
 				orderingSelectWindow.IsOpen = true;
@@ -470,13 +470,13 @@ public static class RuleSetConfiguration {
 
 			ImGui.TableNextColumn();
 			using (ImRaii.Disabled(!Services.KeyState.DeleteKeybindPressed)) {
-				if (ImGui.Button("Delete", new Vector2(ImGui.GetContentRegionAvail().X, 22.0f * ImGuiHelpers.GlobalScale))) {
+				if (ImGui.Button(Loc.T("Action.Delete"), new Vector2(ImGui.GetContentRegionAvail().X, 22.0f * ImGuiHelpers.GlobalScale))) {
 					orderingToRemove = ordering;
 				}
 			}
 
 			if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled) && !Services.KeyState.DeleteKeybindPressed) {
-				ImGui.SetTooltip("Hold Control + Shift to enable button.");
+				ImGui.SetTooltip(Loc.T("Tooltip.DeleteRequiresModifier"));
 			}
 		}
 

@@ -219,14 +219,14 @@ public static unsafe class InventoryRenderer {
 		ImGui.Text(slotSet.RuleSet.Name);
 
 		if (slotSet.RuleSet.FilterRules.Count is not 0) {
-			ImGui.Text("\nFilters:");
+			ImGui.Text(Loc.T("Inventory.Filters"));
 
 			foreach (var filterRule in slotSet.RuleSet.FilterRules) {
 				if (filterRule.IsAllowed) {
-					ImGui.TextColored(KnownColor.Green.Vector(), "\tAllow");
+					ImGui.TextColored(KnownColor.Green.Vector(), "\t" + Loc.T("Action.Allow"));
 				}
 				else {
-					ImGui.TextColored(KnownColor.Orange.Vector(), "\tDisallow");
+					ImGui.TextColored(KnownColor.Orange.Vector(), "\t" + Loc.T("Action.Disallow"));
 				}
 
 				ImGui.SameLine();
@@ -236,7 +236,7 @@ public static unsafe class InventoryRenderer {
 		}
 
 		if (slotSet.RuleSet.OrderingRules.Count is not 0) {
-			ImGui.Text("\nOrdering:");
+			ImGui.Text(Loc.T("Inventory.Ordering"));
 
 			foreach (var orderingRule in slotSet.RuleSet.OrderingRules) {
 				ImGui.Text($"\t{orderingRule.Label}");

@@ -6,7 +6,7 @@ namespace SortaKinda.FilterRules;
 
 public class VendorPriceFilter : FilteringRuleBase {
 	public override string Label
-		=> "Vendor Price";
+		=> Loc.T("Filter.VendorPrice");
 
 	public uint MaxPrice;
 	public uint MinPrice;
@@ -15,12 +15,11 @@ public class VendorPriceFilter : FilteringRuleBase {
 		=> true;
 
 	public override void DrawConfiguration() {
-		ImGui.TextWrapped("Price values are inclusive\n" +
-		                  "Ex. 5000, 5000, will match items prices exactly 5000 gil");
+		ImGui.TextWrapped(Loc.T("Filter.PriceInclusiveHelp"));
 
 		ImGuiHelpers.ScaledDummy(10.0f);
 
-		ImGui.Text("Min Price");
+		ImGui.Text(Loc.T("Filter.MinPrice"));
 
 		ImGui.SameLine(ImGui.GetContentRegionAvail().X * 1.0f / 3.0f);
 		ImGui.InputUInt("##MinLevel", ref MinPrice);
@@ -31,7 +30,7 @@ public class VendorPriceFilter : FilteringRuleBase {
 
 		ImGui.Spacing();
 
-		ImGui.Text("Max Price");
+		ImGui.Text(Loc.T("Filter.MaxPrice"));
 
 		ImGui.SameLine(ImGui.GetContentRegionAvail().X * 1.0f / 3.0f);
 		ImGui.InputUInt("##MaxLevel", ref MaxPrice);

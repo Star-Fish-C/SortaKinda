@@ -80,7 +80,7 @@ public static class SlotSetConfiguration {
 			config.Save();
 		}
 
-		ImGuiHelpers.CenteredText("Slot Set Configuration");
+		ImGuiHelpers.CenteredText(Loc.T("SlotSet.Configuration"));
 
 		ImGui.SameLine();
 		ImGui.SetCursorPosX(ImGui.GetContentRegionMax().X - 24.0f * ImGuiHelpers.GlobalScale);
@@ -92,10 +92,7 @@ public static class SlotSetConfiguration {
 		if (ImGui.IsItemHovered()) {
 			using (ImRaii.Tooltip())
 			using (ImRaii.TextWrapPos(ImGui.GetFontSize() * 36.0f)) {
-				ImGui.Text("SortaKinda allows you to define which slots of your inventory will contain which items.\n\n" +
-				           "Start by defining a Rule Set that defines what items you want to allow, and what order to sort them into. " +
-				           "Then add a Slot Set with that rule, to define where you want items that match that rule to go into.\n\n" +
-				           "When defining Set Sets, the slots selected will fill in the order they are selected, as indicated by the number in the top right corner of a slot.");
+				ImGui.Text(Loc.T("SlotSet.Help"));
 			}
 		}
 
@@ -136,7 +133,7 @@ public static class SlotSetConfiguration {
 		if (!popup) return;
 
 		if (System.SystemConfiguration.RuleSets.Count is 0) {
-			ImGui.Text("No Rule Sets Available");
+			ImGui.Text(Loc.T("SlotSet.NoRuleSetsAvailable"));
 			return;
 		}
 
@@ -161,7 +158,7 @@ public static class SlotSetConfiguration {
 
 		// If we aren't editing a set, don't display edit stuff. Duh.
 		if (EditingSlotSet is null) {
-			const string warningText = "Select or Create a Slot Set Above";
+			var warningText = Loc.T("SlotSet.SelectOrCreateAbove");
 			var textSize = ImGui.CalcTextSize(warningText);
 
 			ImGui.SetCursorPos(ImGui.GetContentRegionAvail() / 2.0f - textSize / 2.0f);
@@ -170,36 +167,32 @@ public static class SlotSetConfiguration {
 			return;
 		}
 
-		DrawConfigLabel("Edit Mode");
-		if (ImGui.Button($"{(EditModeEnabled ? "Enabled" : "Disabled")}##EditMode", new Vector2(ImGui.GetContentRegionAvail().X, 24.0f * ImGuiHelpers.GlobalScale))) {
+		DrawConfigLabel(Loc.T("SlotSet.EditMode"));
+		if (ImGui.Button($"{(EditModeEnabled ? Loc.T("Action.Enabled") : Loc.T("Action.Disabled"))}##EditMode", new Vector2(ImGui.GetContentRegionAvail().X, 24.0f * ImGuiHelpers.GlobalScale))) {
 			EditModeEnabled = !EditModeEnabled;
 		}
 
 		if (ImGui.IsItemHovered()) {
-			ImGui.SetTooltip("Choose Inventory Slots on the left to add them to this slot set.\n\n" +
-			                 "Inventory slots can only belong to one set.\n" +
-			                 "If a slot is already assigned to another set, you must first unselect it from that set.\n\n" +
-			                 "When selecting slots, SortaKinda will remember the order of the slots and fill in that order,\n" +
-			                 "or in reverse order depending on Rule Set configuration");
+			ImGui.SetTooltip(Loc.T("SlotSet.EditModeHelp"));
 		}
 
-		DrawConfigLabel("Priority");
+		DrawConfigLabel(Loc.T("SlotSet.Priority"));
 		ImGui.InputInt("##Priority", ref EditingSlotSet.Priority);
 
 		if (ImGui.IsItemHovered()) {
-			ImGui.SetTooltip("Slot Sets with higher number will be the ones that get the item after a sort.");
+			ImGui.SetTooltip(Loc.T("SlotSet.PriorityHelp"));
 		}
 
 		if (ImGui.IsItemDeactivatedAfterEdit()) {
 			config.Save();
 		}
 
-		DrawConfigLabel("Rule Set");
+		DrawConfigLabel(Loc.T("SlotSet.RuleSet"));
 		DrawRuleSetSelectCombo();
 
 		ImGui.SetCursorPosY(ImGui.GetContentRegionMax().Y - 24.0f * ImGuiHelpers.GlobalScale - ImGui.GetStyle().ItemSpacing.Y);
 		using (ImRaii.Disabled(!Services.KeyState.DeleteKeybindPressed)) {
-			if (ImGui.Button("Delete", new Vector2(ImGui.GetContentRegionAvail().X, 24.0f * ImGuiHelpers.GlobalScale))) {
+			if (ImGui.Button(Loc.T("Action.Delete"), new Vector2(ImGui.GetContentRegionAvail().X, 24.0f * ImGuiHelpers.GlobalScale))) {
 				config.Inventories[ConfigWindow.SelectedInventory].SlotSets.Remove(EditingSlotSet);
 				EditingSlotSet = null;
 				config.Save();
@@ -207,7 +200,7 @@ public static class SlotSetConfiguration {
 		}
 
 		if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled) && !Services.KeyState.DeleteKeybindPressed) {
-			ImGui.SetTooltip("Hold Control + Shift to enable button.");
+			ImGui.SetTooltip(Loc.T("Tooltip.DeleteRequiresModifier"));
 		}
 	}
 
@@ -225,7 +218,7 @@ public static class SlotSetConfiguration {
 		var ruleSets = System.SystemConfiguration.RuleSets;
 
 		if (ruleSets.Count is 0) {
-			ImGui.Text("None Available - Add one in 'Rule Sets' tab");
+			ImGui.Text(Loc.T("SlotSet.NoneAvailable"));
 			return;
 		}
 
@@ -263,11 +256,11 @@ public static class SlotSetConfiguration {
 		var inventoryConfig = config.Inventories[ConfigWindow.SelectedInventory];
 		var slotSets = inventoryConfig.SlotSets;
 
-		using var combo = ImRaii.Combo("##SlotSetsCombo", EditingSlotSet?.RuleSet.Name ?? "Select a Slot Set to Edit", ImGuiComboFlags.HeightLarge);
+		using var combo = ImRaii.Combo("##SlotSetsCombo", EditingSlotSet?.RuleSet.Name ?? Loc.T("SlotSet.SelectToEdit"), ImGuiComboFlags.HeightLarge);
 		if (!combo) return;
 
 		if (slotSets.Count is 0) {
-			ImGui.Text("No Slot Sets Available");
+			ImGui.Text(Loc.T("SlotSet.NoSlotSetsAvailable"));
 			return;
 		}
 

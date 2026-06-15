@@ -4,13 +4,13 @@ namespace SortaKinda.OrderRules;
 
 public class ItemLevelOrdering : OrderingRuleBase {
 	public override string Label
-		=> "Item Level";
+		=> Loc.T("Ordering.ItemLevel");
 
 	protected override string NotReversedLabel
-		=> "High";
+		=> Loc.T("Ordering.High");
 
 	protected override string ReversedLabel
-		=> "Low";
+		=> Loc.T("Ordering.Low");
 
 	public override unsafe int Compare(InventoryItem* left, InventoryItem* right)
 		=> right->ItemLevel.CompareTo(left->ItemLevel);

@@ -7,7 +7,7 @@ public class Anything : FilteringRuleBase {
 		=> false;
 
 	public override string Label
-		=> "Anything";
+		=> Loc.T("Filter.Anything");
 
 	protected override unsafe bool EvaluateItem(InventoryItem* item)
 		=> true;

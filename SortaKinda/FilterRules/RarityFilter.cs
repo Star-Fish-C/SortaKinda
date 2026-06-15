@@ -7,7 +7,7 @@ namespace SortaKinda.FilterRules;
 
 public class RarityFilter : FilteringRuleBase {
 	public override string Label
-		=> "Rarity";
+		=> Loc.T("Filter.Rarity");
 
 	public List<uint> Rarities = [];
 
@@ -15,7 +15,7 @@ public class RarityFilter : FilteringRuleBase {
 
 	public override void DrawConfiguration() {
 		foreach (var rarity in (List<uint>) [1, 2, 3, 4, 7]) {
-			if (ImWidget.DrawColoredSelectable(RarityColor.GetRarityColor(rarity), $"Rarity #{rarity}", Rarities.Contains(rarity))) {
+			if (ImWidget.DrawColoredSelectable(RarityColor.GetRarityColor(rarity), Loc.T("Filter.RarityNumber", rarity), Rarities.Contains(rarity))) {
 				if (!Rarities.Remove(rarity)) {
 					Rarities.Add(rarity);
 				}

@@ -12,7 +12,7 @@ namespace SortaKinda.FilterRules;
 
 public class ItemUiCategoryFilter : FilteringRuleBase {
 	public override string Label
-		=> "Item UI Category";
+		=> Loc.T("Filter.ItemUiCategory");
 
 	public List<uint> ItemUiCategories = [];
 
@@ -32,7 +32,7 @@ public class ItemUiCategoryFilter : FilteringRuleBase {
 		if (!child) return;
 
 		ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
-		if (ImGui.InputTextWithHint("##SearchBar", "Search . . . ", ref searchString, flags: ImGuiInputTextFlags.AutoSelectAll)) {
+		if (ImGui.InputTextWithHint("##SearchBar", Loc.T("Filter.Search"), ref searchString, flags: ImGuiInputTextFlags.AutoSelectAll)) {
 			try {
 				if (searchString is "") {
 					searchRegex = new Regex(string.Empty);

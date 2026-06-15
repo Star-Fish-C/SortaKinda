@@ -4,7 +4,7 @@ namespace SortaKinda.FilterRules;
 
 public class ArmorFilter : FilteringRuleBase {
 	public override string Label
-		=> "Armor";
+		=> Loc.T("Filter.Armor");
 
 	protected override unsafe bool EvaluateItem(InventoryItem* item)
 		=> item->IsArmor;

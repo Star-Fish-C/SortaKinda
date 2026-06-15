@@ -5,7 +5,7 @@ namespace SortaKinda.OrderRules;
 
 public class AlphabeticalOrdering : OrderingRuleBase {
 	public override string Label
-		=> "Alphabetical";
+		=> Loc.T("Ordering.Alphabetical");
 
  	protected override string NotReversedLabel
 		=> "A";

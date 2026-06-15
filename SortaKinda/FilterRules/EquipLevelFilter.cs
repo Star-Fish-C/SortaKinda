@@ -6,7 +6,7 @@ namespace SortaKinda.FilterRules;
 
 public class EquipLevelFilter : FilteringRuleBase {
 	public override string Label
-		=> "Equip Level";
+		=> Loc.T("Filter.EquipLevel");
 
 	public uint MaxLevel;
 	public uint MinLevel;
@@ -15,12 +15,11 @@ public class EquipLevelFilter : FilteringRuleBase {
 		=> true;
 
 	public override void DrawConfiguration() {
-		ImGui.TextWrapped("Level values are inclusive\n" +
-		                  "Ex. 50, 50, will match lvl 50 items only");
+		ImGui.TextWrapped(Loc.T("Filter.LevelInclusiveHelp"));
 
 		ImGuiHelpers.ScaledDummy(10.0f);
 
-		ImGui.Text("Min Level");
+		ImGui.Text(Loc.T("Filter.MinLevel"));
 
 		ImGui.SameLine(ImGui.GetContentRegionAvail().X * 1.0f / 3.0f);
 		ImGui.InputUInt("##MinLevel", ref MinLevel);
@@ -31,7 +30,7 @@ public class EquipLevelFilter : FilteringRuleBase {
 
 		ImGui.Spacing();
 
-		ImGui.Text("Max Level");
+		ImGui.Text(Loc.T("Filter.MaxLevel"));
 
 		ImGui.SameLine(ImGui.GetContentRegionAvail().X * 1.0f / 3.0f);
 		ImGui.InputUInt("##MaxLevel", ref MaxLevel);

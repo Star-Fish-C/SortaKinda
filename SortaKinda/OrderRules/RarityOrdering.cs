@@ -4,13 +4,13 @@ namespace SortaKinda.OrderRules;
 
 public class RarityOrdering : OrderingRuleBase {
 	public override string Label
-		=> "Rarity";
+		=> Loc.T("Ordering.Rarity");
 
 	protected override string NotReversedLabel
-		=> "Common";
+		=> Loc.T("Ordering.Common");
 
 	protected override string ReversedLabel
-		=> "Relic";
+		=> Loc.T("Ordering.Relic");
 
 	public override unsafe int Compare(InventoryItem* left, InventoryItem* right)
 		=> left->ItemRarity.CompareTo(right->ItemRarity);

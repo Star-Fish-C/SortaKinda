@@ -4,7 +4,7 @@ namespace SortaKinda.OrderRules;
 
 public class QualityOrdering : OrderingRuleBase {
 	public override string Label
-		=> "Quality";
+		=> Loc.T("Ordering.Quality");
 
 	protected override string NotReversedLabel
 		=> "NQ";

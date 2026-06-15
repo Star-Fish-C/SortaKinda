@@ -45,12 +45,12 @@ public sealed class SortaKinda : IAsyncDalamudPlugin {
 
 		Services.CommandManager.AddHandler("/sortakinda", new CommandInfo(OnCommand) {
 			ShowInHelp = true,
-			HelpMessage = "Open SortaKinda Config",
+			HelpMessage = Loc.T("Command.Help"),
 		});
 
 		Services.CommandManager.AddHandler("/sorta", new CommandInfo(OnCommand) {
 			ShowInHelp = true,
-			HelpMessage = "Open SortaKinda Config",
+			HelpMessage = Loc.T("Command.Help"),
 		});
 
 		Services.PluginInterface.UiBuilder.Draw += System.WindowSystem.Draw;

@@ -4,7 +4,7 @@ namespace SortaKinda.FilterRules;
 
 public class DyeableFilter : FilteringRuleBase {
 	public override string Label
-		=> "Dyeable";
+		=> Loc.T("Filter.Dyeable");
 
 	protected override unsafe bool EvaluateItem(InventoryItem* item)
 		=> item->IsDyeable;

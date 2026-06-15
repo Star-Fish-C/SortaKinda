@@ -4,13 +4,13 @@ namespace SortaKinda.OrderRules;
 
 public class SellPriceOrdering : OrderingRuleBase {
 	public override string Label
-		=> "Vendor Sell Price";
+		=> Loc.T("Ordering.SellPrice");
 
 	protected override string NotReversedLabel
-		=> "Low";
+		=> Loc.T("Ordering.Low");
 
 	protected override string ReversedLabel
-		=> "High";
+		=> Loc.T("Ordering.High");
 
 	public override unsafe int Compare(InventoryItem* left, InventoryItem* right)
 		=> left->SellPrice.CompareTo(right->SellPrice);

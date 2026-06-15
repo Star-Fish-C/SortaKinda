@@ -15,7 +15,7 @@ namespace SortaKinda.FilterRules;
 public class NameFilter : FilteringRuleBase {
 
 	public override string Label
-		=> "Name";
+		=> Loc.T("Filter.Name");
 
 	// Note, stored as regex strings.
 	public List<string> Names = [];
@@ -44,7 +44,7 @@ public class NameFilter : FilteringRuleBase {
 			refocusInput = false;
 		}
 
-		var textSubmitted = ImGui.InputTextWithHint("##FilterString", "Regex name", ref newRegexString, flags: ImGuiInputTextFlags.EnterReturnsTrue | ImGuiInputTextFlags.AutoSelectAll);
+		var textSubmitted = ImGui.InputTextWithHint("##FilterString", Loc.T("Filter.RegexName"), ref newRegexString, flags: ImGuiInputTextFlags.EnterReturnsTrue | ImGuiInputTextFlags.AutoSelectAll);
 
 		if (ImGui.IsItemEdited()) {
 			try {

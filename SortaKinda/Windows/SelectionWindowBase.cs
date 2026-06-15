@@ -50,7 +50,7 @@ public abstract class SelectionWindowBase<T> : Window where T : class {
 		if (!child) return;
 
 		var buttonSize = new Vector2(ImGui.GetContentRegionAvail().X / 2.0f - ImGui.GetStyle().ItemSpacing.X, ImGui.GetContentRegionAvail().Y);
-		if (ImGui.Button("Confirm", buttonSize)) {
+		if (ImGui.Button(Loc.T("Action.Confirm"), buttonSize)) {
 			OnSelectionConfirm?.Invoke(selectedOptions);
 			IsOpen = false;
 			OnSelectionConfirm = null;
@@ -58,7 +58,7 @@ public abstract class SelectionWindowBase<T> : Window where T : class {
 
 		ImGui.SameLine();
 
-		if (ImGui.Button("Cancel", buttonSize)) {
+		if (ImGui.Button(Loc.T("Action.Cancel"), buttonSize)) {
 			IsOpen = false;
 			OnSelectionConfirm = null;
 		}

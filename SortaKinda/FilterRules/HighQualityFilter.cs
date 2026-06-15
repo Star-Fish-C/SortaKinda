@@ -4,7 +4,7 @@ namespace SortaKinda.FilterRules;
 
 public class HighQualityFilter : FilteringRuleBase {
 	public override string Label
-		=> "High Quality";
+		=> Loc.T("Filter.HighQuality");
 
 	protected override unsafe bool EvaluateItem(InventoryItem* item)
 		=> item->IsHighQuality();

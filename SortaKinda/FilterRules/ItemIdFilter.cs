@@ -6,7 +6,7 @@ namespace SortaKinda.FilterRules;
 
 public class ItemIdFilter : FilteringRuleBase {
 	public override string Label
-		=> "Item Id";
+		=> Loc.T("Filter.ItemId");
 
 	public uint ItemId;
 
@@ -16,7 +16,7 @@ public class ItemIdFilter : FilteringRuleBase {
 	public override void DrawConfiguration() {
 		ImGuiHelpers.ScaledDummy(10.0f);
 
-		ImGui.Text("Item Id");
+		ImGui.Text(Loc.T("Filter.ItemIdField"));
 
 		ImGui.SameLine(ImGui.GetContentRegionAvail().X * 1.0f / 3.0f);
 		ImGui.InputUInt("##ItemId", ref ItemId);

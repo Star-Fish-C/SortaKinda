@@ -4,13 +4,13 @@ namespace SortaKinda.OrderRules;
 
 public class ItemUiCategoryOrdering : OrderingRuleBase {
 	public override string Label
-		=> "Item Ui Category";
+		=> Loc.T("Ordering.ItemUiCategory");
 
 	protected override string NotReversedLabel
-		=> "Low";
+		=> Loc.T("Ordering.Low");
 
 	protected override string ReversedLabel
-		=> "High";
+		=> Loc.T("Ordering.High");
 
 	public override unsafe int Compare(InventoryItem* left, InventoryItem* right)
 		=> left->UiCategory.RowId.CompareTo(right->UiCategory.RowId);
