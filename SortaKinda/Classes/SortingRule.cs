@@ -75,14 +75,14 @@ public unsafe class SortingRule : IComparer<InventorySlot>{
 
     public Vector4 Color { get; set; }
     public string Id { get; set; } = SortController.DefaultId;
-    public string Name { get; set; } = "New Rule";
+    public string Name { get; set; } = "新规则";
     public int Index { get; set; }
     public HashSet<UserRegex> AllowedNameRegexes { get; set; } = [];
     public HashSet<uint> AllowedItemTypes { get; set; } = [];
     public HashSet<ItemRarity> AllowedItemRarities { get; set; } = [];
-    public RangeFilter LevelFilter { get; set; } = new("Level Filter", 0, 200);
-    public RangeFilter ItemLevelFilter { get; set; } = new("Item Level Filter", 0, 1000);
-    public RangeFilter VendorPriceFilter { get; set; } = new("Vendor Price Filter", 0, 1_000_000);
+    public RangeFilter LevelFilter { get; set; } = new("装备等级过滤", 0, 200);
+    public RangeFilter ItemLevelFilter { get; set; } = new("物品等级过滤", 0, 1000);
+    public RangeFilter VendorPriceFilter { get; set; } = new("商店售价过滤", 0, 1_000_000);
     public ToggleFilter UntradableFilter { get; set; } = new(PropertyFilter.Untradable);
     public ToggleFilter UniqueFilter { get; set; } = new(PropertyFilter.Unique);
     public ToggleFilter CollectableFilter { get; set; } = new(PropertyFilter.Collectable);
@@ -247,58 +247,58 @@ public unsafe class SortingRule : IComparer<InventorySlot>{
 }
 
 public enum FillMode {
-    [Description("Top")] 
+    [Description("顶部")]
     Top,
 
-    [Description("Bottom")] 
+    [Description("底部")]
     Bottom,
 }
 
 public enum ItemRarity {
-    [Description("White")] 
+    [Description("白色")]
     White = 1,
 
-    [Description("Green")] 
+    [Description("绿色")]
     Green = 2,
 
-    [Description("Blue")] 
+    [Description("蓝色")]
     Blue = 3,
 
-    [Description("Purple")] 
+    [Description("紫色")]
     Purple = 4,
 
-    [Description("Pink")] 
+    [Description("粉色")]
     Pink = 7,
 }
 
 public enum SortOrderDirection {
-    [Description("Ascending")] 
+    [Description("升序")]
     Ascending,
 
-    [Description("Descending")] 
+    [Description("降序")]
     Descending,
 }
 
 public enum SortOrderMode {
-    [Description("Alphabetical")] 
+    [Description("名称")]
     Alphabetically,
     
-    [Description("Item Level")] 
+    [Description("物品等级")]
     ItemLevel,
 
-    [Description("Rarity")] 
+    [Description("稀有度")]
     Rarity,
 
-    [Description("Sell Price")] 
+    [Description("售价")]
     SellPrice,
 
-    [Description("Item Id")] 
+    [Description("物品 ID")]
     ItemId,
     
-    [Description("Item Type")]
+    [Description("物品类型")]
     ItemType,
     
-    [Description("Level")]
+    [Description("装备等级")]
     Level,
 }
 

@@ -33,7 +33,7 @@ public unsafe class InventoryExpansionController : IDisposable {
 			String = "Sort",
 			Size = new Vector2(100.0f, 28.0f),
 			Position = new Vector2(19.0f, 742.0f),
-			TextTooltip = "SortaKinda: Sort all Inventories",
+            TextTooltip = "SortaKinda：整理所有背包",
 			IsVisible = true,
 		};
 

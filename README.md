@@ -1,47 +1,28 @@
-# SortaKinda
-[![Download count](https://img.shields.io/endpoint?url=https://qzysathwfhebdai6xgauhz4q7m0mzmrf.lambda-url.us-east-1.on.aws/SortaKinda)](https://github.com/MidoriKami/SortaKinda)
+# SortaKinda 中文版
 
-SortaKinda is a XivLauncher/Dalamud plugin.
+SortaKinda 是一个用于 Final Fantasy XIV / Dalamud 的自动背包整理插件。
 
-SortaKinda is an inventory management plugin, worry no more about having to constantly sort your inventory, or lamenting how terrible /isort actually is.
+本版本基于原作者 2026 年 4 月 30 日的 API 15 版本，保留重构前的规则配置方式，并补充中文界面与当前 Dalamud.NET.Sdk 15 的工程适配。
 
-With SortaKinda you define various sorting rules and item categories that fits your preferences, and then tell the plugin where you want those items to go, and in what order they should appear in.
+## 功能
 
-Each `Sorting Rule` is made of a `Filter` and a `Ordering`.
+- 按物品名称、类型、稀有度、装备等级、物品等级和商店售价过滤。
+- 支持不可交易、唯一、收藏品、可染色和可修理等属性过滤。
+- 支持名称、物品等级、稀有度、售价、物品 ID、物品类型和装备等级排序。
+- 支持多级排序、升序/降序以及从顶部或底部填充槽位。
+- 支持主背包、扩展背包、加大背包和装备箱。
+- 支持物品变化、区域切换、职业切换和登录时自动整理。
 
-![image](https://github.com/MidoriKami/SortaKinda/assets/9083275/0e5dc299-bd9c-41f3-b967-4613c617c8b9)
+## 使用方法
 
-## Filters
-Currently you can define two kinds of filters, "Name" or "Type".
+打开 `SortaKinda` 配置窗口，创建排序规则，然后在规则中选择过滤条件、排序方式和目标槽位。规则列表越靠下，优先级越高。
 
-Name filters use regular expressions to match items, `Prism` will match both `Clear Prism` and `Glamour Prism`.
-You can use more advanced regex strings to filter items more specifically `Crached (Anth|Dend)` to match `Cracked Anthocluster` and `Cracked Dendrocluster`.
+剪贴板导入导出仍然使用旧版规则格式；旧版配置文件会继续由本版本读取。
 
-Type filters use the items type as the filter, all items display their item type below the tooltip icon.
-SortaKinda provides a search box for quick lookups, and a complete table for enabling/disabling several item types at once.
+## 构建
 
-| ![image](https://github.com/MidoriKami/SortaKinda/assets/9083275/36c8399b-6edc-4cf3-92f6-391b80218daa) | ![image](https://github.com/MidoriKami/SortaKinda/assets/9083275/3034ec9f-f438-428e-88a4-a8105f39e408)   |
-|----------------|-----------|
-| ![image](https://github.com/MidoriKami/SortaKinda/assets/9083275/7e161a51-7f4d-4f21-b2ca-9d3647c14bd7) | ![image](https://github.com/MidoriKami/SortaKinda/assets/9083275/56243fb8-5636-4bc0-a3dd-e10597fd432c)   |
+工程使用 `Dalamud.NET.Sdk/15.0.0`。需要先获取 `KamiLib` 和 `KamiToolKit` 子模块，再使用 .NET SDK 构建。
 
+## 许可
 
-![image](https://github.com/MidoriKami/SortaKinda/assets/9083275/7b314475-3f25-4cf8-bc33-0db678472488)
-
-## Ordering
-Currently you can select between one of five orderings, "Alphabetical", "Item Level", "Rarity", "Sell Price", or "Item Id"
-It's worth noting, that "Rarity" refers to the items color, ie Pink, Green, Blue, Purple.
-
-You can then choose to order them "Ascending", which puts the lower value first, or decending which puts the higher value first.
-Ex. Ascending: `ilvl 200` will be before `ilvl 500`
-Ex. Descending: `Butchers Knife` will be before `Augmented Cleaver`
-
-Finally you can choose the order that SortaKinda fills the selected inventory slots.
-
-Fill from Top, will place items starting with the first available inventory slot.
-Fill from Bottom, will place items starting with the last available inventory slot.
-
-![image](https://github.com/MidoriKami/SortaKinda/assets/9083275/96def8a1-8966-443e-9ea0-cff03f4ea8cb)
-
-
-
-
+保留原项目许可证与版权信息。

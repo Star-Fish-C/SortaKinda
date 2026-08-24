@@ -52,7 +52,7 @@ public class SortingRuleListView(SortController sortController, List<SortingRule
             var newRule = new SortingRule {
                 Color = GetRandomColor(),
                 Id = Guid.NewGuid().ToString("N"),
-                Name = "New Rule",
+                Name = "新规则",
                 Index = rules.Count
             };
 
@@ -130,7 +130,7 @@ public class SortingRuleListView(SortController sortController, List<SortingRule
         }
 
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) {
-            ImGui.SetTooltip("Hold Shift + Control while clicking to delete this rule");
+            ImGui.SetTooltip("按住 Shift + Control 后点击即可删除此规则");
         }
     }
 

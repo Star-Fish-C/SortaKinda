@@ -120,21 +120,21 @@ public sealed class SortaKindaPlugin : IDalamudPlugin {
             lastSortCommand = DateTime.UtcNow;
         }
         else {
-            Service.ChatGui.PrintError($"Attempted to sort too soon after last sort. Try again in {10 - timeSinceLastSort.Seconds} seconds.");
+        Service.ChatGui.PrintError($"距离上次整理太近，请在 {10 - timeSinceLastSort.Seconds} 秒后重试。");
         }
     }
     
     public static void DrawConfig() {
-        var settingsChanged = ImGui.Checkbox("Sort on Item Added", ref System.SystemConfig.SortOnItemAdded);
-        settingsChanged |= ImGui.Checkbox("Sort on Item Removed", ref System.SystemConfig.SortOnItemRemoved);
-        settingsChanged |= ImGui.Checkbox("Sort on Item Changed", ref System.SystemConfig.SortOnItemChanged);
-        settingsChanged |= ImGui.Checkbox("Sort on Item Moved", ref System.SystemConfig.SortOnItemMoved);
-        settingsChanged |= ImGui.Checkbox("Sort on Item Merged", ref System.SystemConfig.SortOnItemMerged);
-        settingsChanged |= ImGui.Checkbox("Sort on Item Split", ref System.SystemConfig.SortOnItemSplit);
-        settingsChanged |= ImGui.Checkbox("Sort on Zone Change", ref System.SystemConfig.SortOnZoneChange);
-        settingsChanged |= ImGui.Checkbox("Sort on Job Change", ref System.SystemConfig.SortOnJobChange);
-        settingsChanged |= ImGui.Checkbox("Sort on Login", ref System.SystemConfig.SortOnLogin);
-        settingsChanged |= ImGui.Checkbox("Reorder Unsorted Items", ref System.SystemConfig.ReorderUnsortedItems);
+        var settingsChanged = ImGui.Checkbox("获得物品时整理", ref System.SystemConfig.SortOnItemAdded);
+        settingsChanged |= ImGui.Checkbox("移除物品时整理", ref System.SystemConfig.SortOnItemRemoved);
+        settingsChanged |= ImGui.Checkbox("物品变化时整理", ref System.SystemConfig.SortOnItemChanged);
+        settingsChanged |= ImGui.Checkbox("移动物品时整理", ref System.SystemConfig.SortOnItemMoved);
+        settingsChanged |= ImGui.Checkbox("合并物品时整理", ref System.SystemConfig.SortOnItemMerged);
+        settingsChanged |= ImGui.Checkbox("拆分物品时整理", ref System.SystemConfig.SortOnItemSplit);
+        settingsChanged |= ImGui.Checkbox("切换区域时整理", ref System.SystemConfig.SortOnZoneChange);
+        settingsChanged |= ImGui.Checkbox("切换职业时整理", ref System.SystemConfig.SortOnJobChange);
+        settingsChanged |= ImGui.Checkbox("登录时整理", ref System.SystemConfig.SortOnLogin);
+        settingsChanged |= ImGui.Checkbox("重新排列未分类物品", ref System.SystemConfig.ReorderUnsortedItems);
 
         if (settingsChanged) {
             SaveConfig();

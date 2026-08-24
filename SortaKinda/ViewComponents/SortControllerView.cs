@@ -27,7 +27,7 @@ public class SortControllerView(SortController sortingController) {
         var sortButtonSize = ImGuiHelpers.ScaledVector2(100.0f, 23.0f);
 
         ImGui.SetCursorPosY(ImGui.GetCursorPosY() + 3.0f * ImGuiHelpers.GlobalScale);
-        ImGui.TextUnformatted("Sorting Rules");
+        ImGui.TextUnformatted("排序规则");
 
         ImGui.SameLine(ImGui.GetContentRegionAvail().X - importExportButtonSize.X * 3.0f - sortButtonSize.X - ImGui.GetStyle().ItemSpacing.X * 3.0f);
 
@@ -46,7 +46,7 @@ public class SortControllerView(SortController sortingController) {
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("Sort All", sortButtonSize)) {
+        if (ImGui.Button("整理全部", sortButtonSize)) {
             sortingController.SortAllInventories();
         }
 
