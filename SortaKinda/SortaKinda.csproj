@@ -1,21 +1,22 @@
 ﻿<Project Sdk="Dalamud.NET.Sdk/15.0.0">
     <PropertyGroup>
-        <Version>2.2.0.2</Version>
+        <Version>4.0.0.0</Version>
+        <NuGetAudit>false</NuGetAudit>
     </PropertyGroup>
 
     <PropertyGroup>
-        <Author>Star-Fish-C</Author>
-        <Name>SortaKinda 中文版</Name>
+        <Author>Star-Fish-C; MidoriKami</Author>
+        <Name>SortaKinda</Name>
         <InternalName>sortakinda</InternalName>
-        <Punchline>高度可定制的自动背包整理工具</Punchline>
-        <Description>按照自定义规则整理并持续维护你的背包顺序</Description>
+        <Punchline>保持旧版四背包界面的自定义库存整理工具</Punchline>
+        <Description>保留经典区域选取体验，并采用现代化规则与排序后端</Description>
         <RepoUrl>https://github.com/Star-Fish-C/SortaKinda</RepoUrl>
         <Tags>utility</Tags>
         <AcceptsFeedback>false</AcceptsFeedback>
     </PropertyGroup>
-    
+
     <ItemGroup>
-        <ProjectReference Include="..\KamiLib\KamiLib.csproj" />
-        <ProjectReference Include="..\KamiToolKit\KamiToolKit.csproj" />
+        <ProjectReference Include="..\CodeGenerator\CodeGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+        <ProjectReference Include="..\SortaKinda.Core\SortaKinda.Core.csproj" />
     </ItemGroup>
 </Project>
