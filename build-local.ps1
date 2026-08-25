@@ -19,4 +19,7 @@ if (-not [string]::IsNullOrWhiteSpace($NuGetPackages)) {
 dotnet restore "$PSScriptRoot\SortaKinda.sln" --locked-mode
 dotnet test "$PSScriptRoot\SortaKinda.Core.Tests\SortaKinda.Core.Tests.csproj" -c $Configuration --no-restore
 dotnet build "$PSScriptRoot\SortaKinda.sln" -c $Configuration --no-restore
-dotnet format "$PSScriptRoot\SortaKinda.sln" --verify-no-changes --no-restore --verbosity quiet
+# KamiToolKit is an upstream dependency and is intentionally not reformatted as
+# part of this repository's verification. Format the projects maintained here.
+dotnet format "$PSScriptRoot\SortaKinda\SortaKinda.csproj" --verify-no-changes --no-restore --verbosity quiet
+dotnet format "$PSScriptRoot\SortaKinda.Core\SortaKinda.Core.csproj" --verify-no-changes --no-restore --verbosity quiet

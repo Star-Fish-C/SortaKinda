@@ -18,6 +18,7 @@ public class System
     internal static WindowSystem WindowSystem = null!;
     internal static ConfigWindow ConfigWindow = null!;
     internal static SortingController SortingController = null!;
+    internal static NativeInventoryButtonController NativeInventoryButtons = null!;
 
     internal static List<Type> FilteringRuleTypes = [];
     internal static List<Type> OrderingRuleTypes = [];

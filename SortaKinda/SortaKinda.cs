@@ -8,6 +8,7 @@ using Dalamud.Interface.Windowing;
 using Dalamud.IoC;
 using Dalamud.Plugin;
 using Dalamud.Plugin.Services;
+using KamiToolKit;
 using SortaKinda.Classes;
 using SortaKinda.Configuration;
 using SortaKinda.FilterRules;
@@ -25,6 +26,8 @@ public sealed class SortaKinda : IAsyncDalamudPlugin
     {
         System.SystemConfiguration = SystemConfiguration.Load();
         System.SortingController = new SortingController();
+        KamiToolKitLibrary.Initialize(PluginInterface, "SortaKinda");
+        System.NativeInventoryButtons = new NativeInventoryButtonController();
 
         System.ConfigWindow = new ConfigWindow();
 
@@ -104,7 +107,10 @@ public sealed class SortaKinda : IAsyncDalamudPlugin
 
             System.WindowSystem.RemoveAllWindows();
 
+            System.NativeInventoryButtons.Dispose();
             System.SortingController.Dispose();
+
+            KamiToolKitLibrary.Cleanup();
 
             await FileHelpers.FlushAsync(TimeSpan.FromSeconds(2));
         }
