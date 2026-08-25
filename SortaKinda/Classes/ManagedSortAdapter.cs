@@ -210,6 +210,9 @@ internal static unsafe class ManagedSortAdapter
     private static ItemSnapshot CaptureIdentity(InventoryType inventoryType, int position)
     {
         var sorter = inventoryType.InventorySorter;
+        if (sorter is null || position < 0 || position >= sorter->Items.LongCount)
+            return new ItemSnapshot(position, 0, 0, false, string.Empty, -1, -1);
+
         var entry = sorter->Items[position].Value;
         var item = sorter->GetInventoryItem(position);
         if (entry is null || item is null) return new ItemSnapshot(position, 0, 0, false, string.Empty, -1, -1);

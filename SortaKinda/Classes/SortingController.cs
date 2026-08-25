@@ -183,6 +183,12 @@ public class SortingController : IDisposable
     {
         if (shutdown.IsCancellationRequested || !IClientState.Get().IsLoggedIn || generation != Volatile.Read(ref sessionGeneration)) return true;
 
+        if (results.Count == 0)
+        {
+            IPluginLog.Get().Warning("Inventory sort requested, but no configured inventory layout was captured.");
+            return true;
+        }
+
         foreach (var result in results.Where(result => result.Plan.IsValid))
         {
             var current = ManagedSortAdapter.CaptureForValidation(result.InventoryType, result.Plan.OriginalSlots);
@@ -221,6 +227,11 @@ public class SortingController : IDisposable
             {
                 RaptureAtkModule.Instance()->AgentUpdateFlag |= RaptureAtkModule.AgentUpdateFlags.InventoryUpdate;
                 ItemOrderModule.Instance()->HasChanges = true;
+                IPluginLog.Get().Information($"Applied inventory sort: {results.Sum(result => result.Plan.Swaps.Count)} native swap(s).");
+            }
+            else
+            {
+                IPluginLog.Get().Information("Inventory sort completed without changes.");
             }
         }
         finally

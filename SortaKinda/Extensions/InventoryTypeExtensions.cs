@@ -75,7 +75,14 @@ public static unsafe class InventoryTypeExtensions
         /// Get the item entry for a specific slot, to find what item it's actually referring to.
         /// </summary>
         public ItemOrderModuleSorterItemEntry* GetItemOrderData(int slot)
-            => inventory.InventorySorter->Items[slot + inventory.SlotStartIndex];
+        {
+            var sorter = inventory.InventorySorter;
+            if (sorter is null) return null;
+
+            var absoluteSlot = slot + inventory.SlotStartIndex;
+            if (absoluteSlot < 0 || absoluteSlot >= sorter->Items.LongCount) return null;
+            return sorter->Items[absoluteSlot];
+        }
 
         /// <summary>
         /// How many items there are per page for this inventories' sorter.
