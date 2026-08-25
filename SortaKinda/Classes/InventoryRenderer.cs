@@ -32,6 +32,8 @@ public static unsafe class InventoryRenderer
 
     public static Guid SelectedRuleId { get; set; } = SlotSet.IgnoreSlotsId;
 
+    public static bool IsPainting => painting;
+
     public static void ResetEditingSession()
     {
         painting = false;
@@ -120,18 +122,20 @@ public static unsafe class InventoryRenderer
         var item = inventory.GetItem(slot);
         var slotSize = new Vector2(size, size);
 
-        if (item is not null && item->ItemId != 0)
-        {
-            ImGui.Image(ITextureProvider.Get().GetFromGameIcon(item->IconId).GetWrapOrEmpty().Handle, slotSize, Vector2.Zero, Vector2.One,
-                new Vector4(1f, 1f, 1f, 0.82f));
-        }
-        else
-        {
-            ImGui.InvisibleButton("slot", slotSize);
-        }
+        // Always create a real ImGui button. Drawing an occupied slot with ImGui.Image
+        // makes it look correct, but it does not provide reliable mouse capture and
+        // prevents the selection gesture from behaving like the old inventory UI.
+        ImGui.InvisibleButton("slot", slotSize);
 
         var rectMin = ImGui.GetItemRectMin();
         var rectMax = ImGui.GetItemRectMax();
+
+        if (item is not null && item->ItemId != 0)
+        {
+            var texture = ITextureProvider.Get().GetFromGameIcon(item->IconId).GetWrapOrEmpty();
+            ImGui.GetWindowDrawList().AddImage(texture.Handle, rectMin, rectMax, Vector2.Zero, Vector2.One,
+                ImGui.GetColorU32(new Vector4(1f, 1f, 1f, 0.82f)));
+        }
 
         if (ImGui.IsItemClicked(ImGuiMouseButton.Left)) StartPainting(false);
         if (ImGui.IsItemClicked(ImGuiMouseButton.Right)) StartPainting(true);
@@ -213,6 +217,7 @@ public static unsafe class InventoryRenderer
         if (changes.Count == 0) return;
 
         ApplyChanges(changes, useOldValue: false);
+        IPluginLog.Get().Information($"Assigned {changes.Count} inventory slot(s) to rule {targetRuleId}.");
         UndoHistory.Add(new AssignmentOperation(changes));
         if (UndoHistory.Count > 50) UndoHistory.RemoveAt(0);
         RedoHistory.Clear();

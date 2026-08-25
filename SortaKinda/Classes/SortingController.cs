@@ -114,7 +114,13 @@ public class SortingController : IDisposable
     /// <summary>Coalesces requests; at most the active pass and one follow-up pass are retained.</summary>
     public void LaunchSortTask()
     {
-        if (!requests.TryRequest()) return;
+        if (!requests.TryRequest())
+        {
+            IPluginLog.Get().Debug("Inventory sort request coalesced into the active pass.");
+            return;
+        }
+
+        IPluginLog.Get().Information("Inventory sort requested.");
         _ = IFramework.Get().RunOnFrameworkThread(RunScheduledSort);
     }
 
@@ -141,6 +147,8 @@ public class SortingController : IDisposable
                     )).ToArray(),
                     shutdown.Token
                 ).ConfigureAwait(false);
+
+                IPluginLog.Get().Information($"Inventory sort plan built: {results.Sum(result => result.Plan.Swaps.Count)} swap(s) across {results.Length} inventory group(s).");
 
                 var applied = await IFramework.Get().RunOnFrameworkThread(() => TryApply(results, generation)).ConfigureAwait(false);
                 if (applied) break;

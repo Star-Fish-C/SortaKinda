@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Dalamud.Utility;
+using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using SortaKinda.Configuration;
 using SortaKinda.Core;
@@ -79,6 +80,7 @@ internal static unsafe class ManagedSortAdapter
             results.Add(new InventorySortInput(inventoryType, snapshots, definitions, unassignedComparison));
         }
 
+        IPluginLog.Get().Debug($"Captured {results.Count} inventory sort input(s), {results.Sum(input => input.Rules.Count)} rule definition(s).");
         return results;
     }
 
