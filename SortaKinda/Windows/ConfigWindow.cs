@@ -11,9 +11,6 @@ public sealed class ConfigWindow : Window
 {
     public ConfigWindow() : base($"{Loc.Text("Window.Title")}###SortaKindaConfig")
     {
-        // Selection is performed by dragging across slots. The configuration window
-        // must never interpret that gesture as a request to move the window itself.
-        Flags |= ImGuiWindowFlags.NoMove;
         SizeConstraints = new WindowSizeConstraints
         {
             MinimumSize = new Vector2(880, 690),
