@@ -23,6 +23,7 @@ public class SortingController : IDisposable
     private readonly SortRequestCoalescer requests = new();
     private readonly CancellationTokenSource shutdown = new();
     private bool applyingNativeChanges;
+    private long suppressInventoryEventsUntil;
     private int sessionGeneration;
 
     public SortingController()
@@ -66,7 +67,10 @@ public class SortingController : IDisposable
 
     private void InventoryChanged(IReadOnlyCollection<InventoryEventArgs> events)
     {
-        if (applyingNativeChanges) return;
+        // Native swaps can publish InventoryChanged after TryApply has returned.
+        // Ignore that delayed echo, otherwise automatic sorting recursively starts
+        // another pass for every swap and can grow memory without bound.
+        if (applyingNativeChanges || Environment.TickCount64 < Volatile.Read(ref suppressInventoryEventsUntil)) return;
         var config = System.SystemConfiguration;
         var shouldTrigger = events.Any(inventoryEvent => inventoryEvent.Type switch
         {
@@ -225,6 +229,7 @@ public class SortingController : IDisposable
 
             if (changed)
             {
+                Volatile.Write(ref suppressInventoryEventsUntil, Environment.TickCount64 + 1500);
                 RaptureAtkModule.Instance()->AgentUpdateFlag |= RaptureAtkModule.AgentUpdateFlags.InventoryUpdate;
                 ItemOrderModule.Instance()->HasChanges = true;
                 IPluginLog.Get().Information($"Applied inventory sort: {results.Sum(result => result.Plan.Swaps.Count)} native swap(s).");
