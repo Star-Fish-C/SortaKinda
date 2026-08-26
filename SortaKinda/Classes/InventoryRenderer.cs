@@ -36,6 +36,7 @@ public static unsafe class InventoryRenderer
 
     public static void ResetEditingSession()
     {
+        TextureCache.Clear();
         painting = false;
         PreviewSlots.Clear();
         UndoHistory.Clear();
@@ -132,7 +133,7 @@ public static unsafe class InventoryRenderer
 
         if (item is not null && item->ItemId != 0)
         {
-            var texture = ITextureProvider.Get().GetFromGameIcon(item->IconId).GetWrapOrEmpty();
+            var texture = TextureCache.GetIcon(item->IconId).GetWrapOrEmpty();
             ImGui.GetWindowDrawList().AddImage(texture.Handle, rectMin, rectMax, Vector2.Zero, Vector2.One,
                 ImGui.GetColorU32(new Vector4(1f, 1f, 1f, 0.82f)));
         }

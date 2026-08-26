@@ -151,6 +151,20 @@ public static class InventorySortPlanner
         return true;
     }
 
+    public static bool MatchesItemLayout(IReadOnlyList<ItemSnapshot> expected, IReadOnlyList<ItemSnapshot> current)
+    {
+        if (expected.Count != current.Count) return false;
+        for (var index = 0; index < expected.Count; index++)
+        {
+            if (expected[index].ItemId != current[index].ItemId
+                || expected[index].Quantity != current[index].Quantity
+                || expected[index].IsHighQuality != current[index].IsHighQuality)
+                return false;
+        }
+
+        return true;
+    }
+
     private static Comparison<ItemSnapshot> Stable(Comparison<ItemSnapshot> comparison)
         => (left, right) =>
         {

@@ -25,6 +25,14 @@ public sealed class LatestWorkQueue
         }
     }
 
+    public bool IsIdle
+    {
+        get
+        {
+            lock (gate) return !running && pending is null;
+        }
+    }
+
     public void Enqueue(Func<Task> operation)
     {
         lock (gate)

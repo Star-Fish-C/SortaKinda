@@ -16,6 +16,16 @@ public sealed class SortRequestCoalescerTests
     }
 
     [TestMethod]
+    public void CancelPendingDoesNotCreateAFollowUpRun()
+    {
+        using var coalescer = new SortRequestCoalescer();
+        Assert.IsTrue(coalescer.TryRequest());
+        Assert.IsFalse(coalescer.TryRequest());
+        coalescer.CancelPending();
+        Assert.IsFalse(coalescer.Complete());
+    }
+
+    [TestMethod]
     public void NewRequestStartsAfterCompletedRun()
     {
         using var coalescer = new SortRequestCoalescer();

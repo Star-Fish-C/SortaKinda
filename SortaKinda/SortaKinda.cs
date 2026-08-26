@@ -106,6 +106,7 @@ public sealed class SortaKinda : IAsyncDalamudPlugin
             ICommandManager.Get().RemoveHandler("/sort");
 
             System.WindowSystem.RemoveAllWindows();
+            InventoryRenderer.ResetEditingSession();
 
             System.NativeInventoryButtons.Dispose();
             System.SortingController.Dispose();

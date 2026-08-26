@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Collections.Concurrent;
 using System.IO;
 using System.Linq;
@@ -12,6 +13,7 @@ namespace SortaKinda.Utilities;
 
 public static class FileHelpers
 {
+    private const int MaximumIdleSaveQueues = 64;
     private static readonly ConcurrentDictionary<string, LatestWorkQueue> SaveQueues = new(StringComparer.OrdinalIgnoreCase);
     private static readonly ConcurrentDictionary<string, byte> FailedLoads = new(StringComparer.OrdinalIgnoreCase);
     private static readonly JsonSerializerOptions SerializerOptions = new()
@@ -94,13 +96,25 @@ public static class FileHelpers
         if (tasks.Length == 0) return;
         using var cancellation = new CancellationTokenSource(timeout);
         await Task.WhenAll(tasks).WaitAsync(cancellation.Token).ConfigureAwait(false);
+        TrimIdleQueues();
     }
 
     private static void Enqueue(string filePath, Func<Task> operation)
     {
+        TrimIdleQueues();
         var queue = SaveQueues.GetOrAdd(filePath, path => new LatestWorkQueue(exception =>
             IPluginLog.Get().Error(exception, $"Unable to save {path}; the previous file was preserved.")));
         queue.Enqueue(operation);
+    }
+
+    private static void TrimIdleQueues()
+    {
+        if (SaveQueues.Count <= MaximumIdleSaveQueues) return;
+        foreach (var pair in SaveQueues)
+        {
+            if (SaveQueues.Count <= MaximumIdleSaveQueues) break;
+            if (pair.Value.IsIdle) SaveQueues.TryRemove(new KeyValuePair<string, LatestWorkQueue>(pair.Key, pair.Value));
+        }
     }
 
     private static async Task AtomicWriteText(string filePath, string contents)

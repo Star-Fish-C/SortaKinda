@@ -48,6 +48,12 @@ public sealed class SortRequestCoalescer : IDisposable
         }
     }
 
+    /// <summary>Discards a pending follow-up request while allowing the active request to finish.</summary>
+    public void CancelPending()
+    {
+        lock (gate) pending = false;
+    }
+
     public void Dispose()
     {
         lock (gate)

@@ -8,6 +8,7 @@ using Dalamud.Interface.Utility.Raii;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using Lumina.Excel.Sheets;
+using SortaKinda.Classes;
 
 namespace SortaKinda.FilterRules;
 
@@ -77,7 +78,7 @@ public class ItemUiCategoryFilter : FilteringRuleBase
             }
 
             ImGui.SetCursorPos(cursorPosition);
-            ImGui.Image(ITextureProvider.Get().GetFromGameIcon(result.Icon).GetWrapOrEmpty().Handle, ImGuiHelpers.ScaledVector2(24.0f, 24.0f));
+            ImGui.Image(TextureCache.GetIcon((uint)result.Icon).GetWrapOrEmpty().Handle, ImGuiHelpers.ScaledVector2(24.0f, 24.0f));
 
             ImGui.SameLine();
             ImGui.AlignTextToFramePadding();

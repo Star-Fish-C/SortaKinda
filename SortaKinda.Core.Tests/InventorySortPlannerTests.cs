@@ -83,6 +83,15 @@ public sealed class InventorySortPlannerTests
         Assert.IsFalse(InventorySortPlanner.MatchesSnapshot(expected, changed));
     }
 
+    [TestMethod]
+    public void FinalLayoutMatchIgnoresOriginalPositionMetadata()
+    {
+        var expected = Slots(Item(0, 20, "A"), Item(1, 10, "B"));
+        var current = Slots(Item(0, 20, "A") with { OriginalPosition = 1 }, Item(1, 10, "B") with { OriginalPosition = 0 });
+
+        Assert.IsTrue(InventorySortPlanner.MatchesItemLayout(expected, current));
+    }
+
     private static RuleDefinition Rule(
         Guid id,
         int priority,

@@ -1,5 +1,6 @@
 using System;
 using System.Numerics;
+using System.Threading;
 using System.Threading.Tasks;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.UI;
@@ -17,6 +18,7 @@ public unsafe sealed class NativeInventoryButtonController : IDisposable
     private readonly AddonController<AddonInventoryExpansion> inventory;
     private readonly AddonController<AddonInventoryExpansion> inventoryLarge;
     private readonly AddonController<AddonInventoryExpansion> inventoryExpansion;
+    private readonly CancellationTokenSource shutdown = new();
 
     private CircleButtonNode? inventoryButton;
     private TextButtonNode? inventoryLargeButton;
@@ -50,6 +52,7 @@ public unsafe sealed class NativeInventoryButtonController : IDisposable
 
     public void Dispose()
     {
+        shutdown.Cancel();
         inventory.Dispose();
         inventoryLarge.Dispose();
         inventoryExpansion.Dispose();
@@ -132,18 +135,24 @@ public unsafe sealed class NativeInventoryButtonController : IDisposable
             IsVisible = true,
         };
 
-    private static void AttachSortAction(ButtonBase button)
+    private void AttachSortAction(ButtonBase button)
     {
         button.OnClick = () =>
         {
             System.SortingController.LaunchSortTask();
             button.HideTooltip();
             button.IsEnabled = false;
-            _ = Task.Delay(TimeSpan.FromSeconds(5)).ContinueWith(_ =>
-                IFramework.Get().RunOnFrameworkThread(() =>
-                {
-                    if (button.Node != null) button.IsEnabled = true;
-                }));
+            _ = RestoreButtonAsync(button);
         };
     }
+
+    private Task RestoreButtonAsync(ButtonBase button)
+        => Task.Delay(TimeSpan.FromSeconds(5), shutdown.Token).ContinueWith(
+            _ => IFramework.Get().RunOnTick(() =>
+            {
+                if (!shutdown.IsCancellationRequested && button.Node != null) button.IsEnabled = true;
+            }, cancellationToken: shutdown.Token),
+            shutdown.Token,
+            TaskContinuationOptions.OnlyOnRanToCompletion,
+            TaskScheduler.Default);
 }
