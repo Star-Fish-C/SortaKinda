@@ -19,14 +19,14 @@ public class RuleConfigWindow : Window {
     private readonly SortingRule rule;
     private static Vector2 FooterSize => ImGuiHelpers.ScaledVector2(0.0f, 30.0f);
 
-    public RuleConfigWindow(SortingRule sortingRule, List<SortingRule> sortingRules) : base($"SortaKinda 规则配置 - {sortingRule.Name}###RuleConfig{sortingRule.Id}", new Vector2(550.0f, 375.0f)) {
+    public RuleConfigWindow(SortingRule sortingRule, List<SortingRule> sortingRules) : base($"SortaKinda Rule Configuration - {sortingRule.Name}###RuleConfig{sortingRule.Id}", new Vector2(550.0f, 375.0f)) {
         rule = sortingRule;
         ruleList = sortingRules;
         view = new SortingRuleView(sortingRule);
         
         TitleBarButtons.Add(new TitleBarButton {
             Icon = FontAwesomeIcon.Cog,
-            ShowTooltip = () => ImGui.SetTooltip("其他设置"),
+            ShowTooltip = () => ImGui.SetTooltip("Additional Settings"),
             IconOffset = new Vector2(2.0f, 2.0f),
             Click = _ => ImGui.OpenPopup("Advanced Options"),
         });
@@ -58,7 +58,7 @@ public class RuleConfigWindow : Window {
         using var popup = ImRaii.Popup("Advanced Options");
         if (!popup) return;
                 
-        if (ImGui.Checkbox("使用包含逻辑", ref rule.InclusiveAnd)) {
+        if (ImGui.Checkbox("Use Inclusive Logic", ref rule.InclusiveAnd)) {
             System.SortController.SaveConfig();
         }
     }
@@ -101,7 +101,7 @@ public class RuleConfigWindow : Window {
         }
         
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) {
-            ImGui.SetTooltip("按住 Shift + Control 后点击即可删除此规则");
+            ImGui.SetTooltip("Hold Shift + Control while clicking to delete this rule");
         }
     }
 
@@ -116,14 +116,14 @@ public class RuleConfigWindow : Window {
 
         ImGui.SameLine(ImGui.GetContentRegionAvail().X - buttonSize.X * 2.0f - ImGui.GetStyle().ItemSpacing.X);
         ImGui.SetCursorPosY(ImGui.GetCursorPosY() - 3.0f * ImGuiHelpers.GlobalScale);
-        if (ImGui.Button("保存", buttonSize)) {
+        if (ImGui.Button("Save", buttonSize)) {
             System.ModuleController.Sort();
             System.SortController.SaveConfig();
         }
 
         ImGui.SameLine();
         ImGui.SetCursorPosY(ImGui.GetCursorPosY() - 3.0f * ImGuiHelpers.GlobalScale);
-        if (ImGui.Button("保存并关闭", buttonSize)) {
+        if (ImGui.Button("Save & Close", buttonSize)) {
             System.ModuleController.Sort();
             System.SortController.SaveConfig();
             Close();

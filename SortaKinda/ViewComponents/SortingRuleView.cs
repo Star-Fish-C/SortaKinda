@@ -29,9 +29,9 @@ public class SortingRuleView(SortingRule rule) {
 }
 
 public class ItemTypeFilterTab(SortingRule rule) : IOneColumnRuleConfigurationTab {
-    public string Name => "物品类型过滤";
+    public string Name => "Item Type Filter";
     
-    public string FirstLabel => "允许的物品类型";
+    public string FirstLabel => "Allowed Item Types";
 
     public bool Disabled => false;
 
@@ -55,11 +55,11 @@ public class ItemTypeFilterTab(SortingRule rule) : IOneColumnRuleConfigurationTa
     private UserRegex newRegex = new();
     private bool setNameFocus = true;
 
-    public string Name => "物品名称过滤";
+    public string Name => "Item Name Filter";
     
     public bool Disabled => false;
     
-    public string FirstLabel => "允许的物品名称";
+    public string FirstLabel => "Allowed Item Names";
     
     public SortingRule SortingRule { get; } = rule;
 
@@ -75,7 +75,7 @@ public class ItemTypeFilterTab(SortingRule rule) : IOneColumnRuleConfigurationTa
         if (!child) return;
         
         if (SortingRule.AllowedNameRegexes.Count is 0) {
-            ImGui.TextColored(KnownColor.Orange.Vector(), "未设置过滤条件");
+            ImGui.TextColored(KnownColor.Orange.Vector(), "Nothing Filtered");
         }
 
         foreach (var userRegex in SortingRule.AllowedNameRegexes) {
@@ -99,7 +99,7 @@ public class ItemTypeFilterTab(SortingRule rule) : IOneColumnRuleConfigurationTa
             setNameFocus = false;
         }
 
-            ImGui.TextColored(KnownColor.Gray.Vector(), "支持使用正则表达式过滤物品名称");
+        ImGui.TextColored(KnownColor.Gray.Vector(), "Supports Regex for item name filtering");
 
         if (UserRegex.DrawRegexInput("##NewName", ref newRegex, "Item Name", null, ImGui.GetContentRegionAvail().X - buttonSize.X - ImGui.GetStyle().ItemSpacing.X, ImGui.GetColorU32(KnownColor.OrangeRed.Vector()))) {
             if (newRegex.Regex is not null) {
@@ -128,7 +128,7 @@ public class ItemTypeFilterTab(SortingRule rule) : IOneColumnRuleConfigurationTa
         if (!itemFilterChild) return;
         
         if (SortingRule.AllowedItemTypes.Count is 0) {
-            ImGui.TextColored(KnownColor.Orange.Vector(), "未设置过滤条件");
+            ImGui.TextColored(KnownColor.Orange.Vector(), "Nothing Filtered");
         }
         
         foreach (var category in SortingRule.AllowedItemTypes) {
@@ -154,15 +154,15 @@ public class ItemTypeFilterTab(SortingRule rule) : IOneColumnRuleConfigurationTa
 }
 
 public class OtherFiltersTab(SortingRule rule) : ITwoColumnRuleConfigurationTab {
-    public string Name => "其他过滤";
+    public string Name => "Other Filters";
     
     public bool Disabled => false;
     
     public SortingRule SortingRule { get; } = rule;
     
-    public string FirstLabel => "范围过滤";
+    public string FirstLabel => "Range Filters";
     
-    public string SecondLabel => "物品稀有度过滤";
+    public string SecondLabel => "Item Rarity Filter";
 
     public void DrawLeftSideContents() {
         SortingRule.LevelFilter.DrawConfig();
@@ -186,13 +186,13 @@ public class OtherFiltersTab(SortingRule rule) : ITwoColumnRuleConfigurationTab 
 }
 
 public class ToggleFiltersTab(SortingRule rule) : IOneColumnRuleConfigurationTab {
-    public string Name => "属性过滤";
+    public string Name => "Property Filters";
     
     public bool Disabled => false;
     
     public SortingRule SortingRule { get; } = rule;
     
-    public string FirstLabel => "属性过滤";
+    public string FirstLabel => "Property Filters";
     
     public void DrawContents() {
         SortingRule.UntradableFilter.DrawConfig();
@@ -209,7 +209,7 @@ public class SortOrderTab(SortingRule rule) : IRuleConfigurationTab {
     private SortOrderMode additionalSortMode = SortOrderMode.ItemId;
     private SortOrderDirection additionalSortDirection = SortOrderDirection.Ascending;
 
-    public string Name => "排序方式";
+    public string Name => "Sort Order";
     
     public bool Disabled => false;
     
@@ -229,11 +229,11 @@ public class SortOrderTab(SortingRule rule) : IRuleConfigurationTab {
         if (!table) return;
 
         ImGui.TableNextColumn();
-        ImGui.TextUnformatted("排序依据");
+        ImGui.TextUnformatted("Sort By");
         ImGui.Separator();
 
         ImGui.TableNextColumn();
-        ImGui.TextUnformatted("排序选项");
+        ImGui.TextUnformatted("Sort Options");
         ImGui.Separator();
 
         ImGui.TableNextColumn();
@@ -245,8 +245,8 @@ public class SortOrderTab(SortingRule rule) : IRuleConfigurationTab {
         // Tie-breaker section.
         ImGui.TableNextRow();
         ImGui.TableNextColumn();
-        ImGui.Text("其次按");
-        ImGuiComponents.HelpMarker("前面的排序方式相同时，将按此处的顺序继续比较。");
+        ImGui.Text("Then by");
+        ImGuiComponents.HelpMarker("Additional sort modes are applied in order when earlier modes tie.");
 
         ImGui.TableNextColumn();
         ImGuiHelpers.ScaledDummy(1.0f);
@@ -260,7 +260,7 @@ public class SortOrderTab(SortingRule rule) : IRuleConfigurationTab {
         if (SortingRule.AdditionalSortRules.Count is 0) {
             ImGui.TableNextRow();
             ImGui.TableNextColumn();
-            ImGui.TextColored(KnownColor.Orange.Vector(), "没有附加排序方式");
+            ImGui.TextColored(KnownColor.Orange.Vector(), "No additional modes");
             ImGui.TableNextColumn();
             ImGuiHelpers.ScaledDummy(1.0f);
         }
@@ -302,21 +302,21 @@ public class SortOrderTab(SortingRule rule) : IRuleConfigurationTab {
     }
 
     private void DrawLeftSideContents() {
-        ImGui.Text("物品主排序依据");
-        ImGuiComponents.HelpMarker("用于排序的物品主要属性。");
+        ImGui.Text("Order items using");
+        ImGuiComponents.HelpMarker("The primary property of an item to use for ordering");
         var sortMode = SortingRule.SortMode;
         DrawRadioEnum(ref sortMode);
         SortingRule.SortMode = sortMode;
     }
 
     private void DrawRightSideContents() {
-        ImGui.Text("物品排序方向");
+        ImGui.Text("Sort item by");
         ImGuiComponents.HelpMarker("Ascending: A -> Z\nDescending Z -> A");
         var sortDirection = SortingRule.Direction;
         DrawRadioEnum(ref sortDirection);
 
         ImGuiHelpers.ScaledDummy(8.0f);
-        ImGui.Text("槽位填充方向");
+        ImGui.Text("Fill inventory slots from");
         ImGuiComponents.HelpMarker("Top - Items are shifted to the top left-most slots\nBottom - Items are shifted to the bottom right-most slots");
         var fillMode = SortingRule.FillMode;
         DrawRadioEnum(ref fillMode);
@@ -393,7 +393,7 @@ public class SortOrderTab(SortingRule rule) : IRuleConfigurationTab {
 
         var buttonSize = ImGuiHelpers.ScaledVector2(85.0f, 0.0f);
         ImGui.SameLine(ImGui.GetContentRegionAvail().X - buttonSize.X);
-        if (ImGui.Button("添加排序方式", buttonSize)) {
+        if (ImGui.Button("Add Mode", buttonSize)) {
             SortingRule.AdditionalSortRules.Add(new AdditionalSortRule {
                 Mode = additionalSortMode,
                 Direction = additionalSortDirection

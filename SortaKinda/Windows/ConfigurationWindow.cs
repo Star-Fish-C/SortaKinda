@@ -24,7 +24,7 @@ public class ConfigurationWindow : Window {
         new GeneralConfigurationTab(),
     ]);
 
-    public ConfigurationWindow() : base("SortaKinda - 配置窗口", new Vector2(840.0f, 636.0f), true) {
+    public ConfigurationWindow() : base("SortaKinda - Configuration Window", new Vector2(840.0f, 636.0f), true) {
         Flags |= ImGuiWindowFlags.NoScrollbar;
         Flags |= ImGuiWindowFlags.NoScrollWithMouse;
 
@@ -32,7 +32,7 @@ public class ConfigurationWindow : Window {
         
         TitleBarButtons.Add(new TitleBarButton {
             Icon = FontAwesomeIcon.Cog,
-            ShowTooltip = () => ImGui.SetTooltip("打开配置管理器"),
+            ShowTooltip = () => ImGui.SetTooltip("Open Configuration Manager"),
             Click = _ => System.WindowManager.AddWindow(new ConfigurationManagerWindow(), WindowFlags.OpenImmediately),
             IconOffset = new Vector2(2.0f, 2.0f),
         });
@@ -70,7 +70,7 @@ public class ConfigurationWindow : Window {
 }
 
 public class MainInventoryTab : IInventoryConfigurationTab {
-    public string Name => "主背包";
+    public string Name => "Main Inventory";
     
     public bool Disabled => false;
     
@@ -79,7 +79,7 @@ public class MainInventoryTab : IInventoryConfigurationTab {
 }
 
 public class ArmoryInventoryTab : IInventoryConfigurationTab {
-    public string Name => "装备箱";
+    public string Name => "Armory Inventory";
     
     public bool Disabled => false;
     
@@ -88,12 +88,12 @@ public class ArmoryInventoryTab : IInventoryConfigurationTab {
 }
 
 public class GeneralConfigurationTab : ITabItem {
-    public string Name => "常规设置";
+    public string Name => "General Settings";
     
     public bool Disabled => false;
     
     public void Draw() {
-        ImGuiTweaks.Header("常规设置");
+        ImGuiTweaks.Header("General Settings");
         using var indent = ImRaii.PushIndent();
         
         SortaKindaPlugin.DrawConfig();

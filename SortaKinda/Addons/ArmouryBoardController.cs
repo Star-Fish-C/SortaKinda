@@ -38,7 +38,7 @@ public unsafe class ArmouryBoardController : IDisposable {
 			String = "Sort",
 			Size = new Vector2(100.0f, 28.0f),
 			Position = new Vector2(19.0f, 566.0f),
-            TextTooltip = "SortaKinda：整理所有背包",
+			TextTooltip = "SortaKinda: Sort all Inventories",
 			IsVisible = true,
 		};
 		

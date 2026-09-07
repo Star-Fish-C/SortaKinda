@@ -9,7 +9,7 @@ namespace SortaKinda.Windows;
 public class TutorialWindow : Window {
     private readonly TabBar tabBar;
 
-    public TutorialWindow() : base("SortaKinda - 使用说明", new Vector2(640.0f, 425.0f)) {
+    public TutorialWindow() : base("SortaKinda - Tutorial", new Vector2(640.0f, 425.0f)) {
 
         Flags |= ImGuiWindowFlags.NoScrollbar;
         Flags |= ImGuiWindowFlags.NoScrollWithMouse;
@@ -30,7 +30,7 @@ public class TutorialWindow : Window {
 }
 
 public class TutorialAboutTab : ITabItem {
-    public string Name => "关于";
+    public string Name => "About";
     
     public bool Disabled => false;
     
@@ -44,16 +44,16 @@ public class TutorialAboutTab : ITabItem {
         ImGui.PopStyleVar();
     }
 
-    private const string AboutText = "欢迎使用 SortaKinda！这是一个高度可定制的背包整理工具。\n" +
-                                     "你可以精确指定物品应当长期放在哪些背包区域。\n\n" +
-                                     "SortaKinda 与游戏内置的 isort 功能无关，也不会调用它。\n" +
-                                     "启用本插件后，其他整理系统可能会与它产生冲突。\n\n" +
-                                     "常规设置中提供了自动整理触发条件，可以在游戏过程中持续维护背包顺序。\n\n" +
-                                     "偶尔可能无法立即捕获某些变化；不用担心，后续触发条件通常会自动修正排序。";
+    private const string AboutText = "Welcome to SortaKinda! A highly customizable inventory management tool.\n" +
+                                     "This plugin was designed for you to define precisely what items you want to always be in specific sections of your inventory.\n\n" +
+                                     "SortaKinda has no relation to the built in 'isort' function. It does not interact with 'isort' in any way.\n" +
+                                     "SortaKinda will override any other sorting systems you attempt to use.\n\n" +
+                                     "Automatic sort triggers are available in the general settings tab, these triggers allow SortaKinda to automatically re-sort your inventory as you are playing.\n\n" +
+                                     "There may be times where SortaKinda might not catch a change, worry not as triggers should be frequent enough to sort things out on the next change.";
 }
 
 public class TutorialSortingRules : ITabItem {
-    public string Name => "排序规则";
+    public string Name => "Sorting Rules";
     
     public bool Disabled => false;
     
@@ -67,17 +67,17 @@ public class TutorialSortingRules : ITabItem {
         ImGui.PopStyleVar();
     }
 
-    private const string SortingRulesHelp = "排序规则定义哪些物品可以进入指定的背包槽位。\n" +
-                                            "规则显示在配置窗口左侧，新规则会添加到列表底部。\n\n" +
-                                            "按住 Shift 和 Control 后点击垃圾桶图标即可删除规则；“未分类”规则不能删除。\n\n" +
-                                            "同一规则使用多种过滤器时，物品必须同时满足所有过滤条件。\n\n" +
-                                            "例如：物品类型为杂项且稀有度为绿色时，只有同时满足这两个条件的物品才能进入对应槽位。\n\n" +
-                                            "不符合任何规则的物品会被移动到背包中的“未分类”区域，因此必须始终保留一些未分类槽位。\n\n" +
-                                            "如果物品无法从已分类区域移动到未分类区域，插件会暂时按原分类规则处理该物品。";
+    private const string SortingRulesHelp = "Sorting rules are definitions for what items you want to allow into specific inventory slots.\n" +
+                                            "Rules are shown on the left side of the configuration window, new rules are added to the bottom of the list.\n\n" +
+                                            "Rules can be deleted by pressing and holding Shift and Control at the same time, then clicking the trash icon. The 'Unsorted' rule can not be deleted.\n\n" +
+                                            "If multiple types of filters are used in the same rule, then an item will only be allowed if all filter types permit it.\n\n" +
+                                            "For example, if you set a rule with ItemType: Miscallany, and ItemRarity: Green, then only items that are both Miscellany AND Green rarity will be allowed in those slots.\n\n" +
+                                            "Items that don't match any rules will be moved into the 'Unsorted' sections of your inventory. You must always have some inventory slots marked as 'Unsorted'.\n\n" +
+                                            "If SortaKinda is unable to move an item out of a sorted section into a 'Unsorted' section, then it will act as if that item belongs in the sorted section and order it based on that sections rule.";
 }
 
 public class TutorialConfiguringInventory : ITabItem {
-    public string Name => "使用规则";
+    public string Name => "Using Rules";
     
     public bool Disabled => false;
     
@@ -91,18 +91,18 @@ public class TutorialConfiguringInventory : ITabItem {
         ImGui.PopStyleVar();
     }
 
-    private const string UsingRulesHelp = "使用规则前，请先在配置窗口左侧选择一条规则。\n" +
-                                          "当前选中的规则旁边会显示实心圆点。\n\n" +
-                                          "选择规则后，可以在配置窗口右侧“涂选”背包槽位，槽位不必连续。\n\n" +
-                                          "触发整理时，符合规则的物品会被移动到涂选的槽位，并按照规则重新排序。\n" +
-                                          "在“排序方式”页签中，可以使用“其次按”添加用于平局处理的附加排序方式。\n" +
-                                          "附加排序方式按从上到下的顺序执行，每一项都可以独立设置升序或降序。\n" +
-                                          "不符合规则但位于规则槽位中的物品会被移到“未分类”槽位。\n\n" +
-                                          "必须始终保留一些标记为“未分类”的背包槽位。";
+    private const string UsingRulesHelp = "To use rules, you need to first select a rule on the left side of the configuration window.\n" +
+                                          "The currently selected rule will have a filledin dot next to the color/name of the rule.\n\n" +
+                                          "Once you have a rule selected you can 'paint' your inventory slots on the right side of the configuration window. Painted slots do not have to be adjacent to each other.\n\n" +
+                                          "Whenever a sort is triggered, items that match the rules of a painted inventory slot will try to be moved into those inventory slots, and then re-ordered according to the rule's settings.\n" +
+                                          "In the Sort Order tab, 'Then by' can be used to add additional sort modes that act as tie-breakers.\n" +
+                                          "Tie-breakers are applied top-to-bottom and each one has its own Asc/Desc direction.\n" +
+                                          "Items that don't match a rule but are in a rules inventory slots will be moved out into 'Unsorted' slots.\n\n" +
+                                          "You must always have some inventory slots marked as 'Unsorted'.";
 }
 
 public class TutorialAdvancedSorting : ITabItem {
-    public string Name => "高级技巧";
+    public string Name => "Advanced Techniques";
     
     public bool Disabled => false;
     
@@ -116,10 +116,13 @@ public class TutorialAdvancedSorting : ITabItem {
         ImGui.PopStyleVar();
     }
 
-    private const string AdvancedTech = "SortaKinda 会按照固定顺序评估规则，因此同一物品匹配多条规则时，可以让它最终进入指定区域。\n\n" +
-                                        "规则从列表顶部的“未分类”开始评估，一直到列表底部；如果物品符合多条规则，列表更靠下的规则最终优先。\n\n" +
-                                        "单条规则内部也可以用“其次按”串联多个排序条件，实现多条件排序。\n" +
-                                        "例如：物品类型 → 物品 ID → 物品等级，并为每一步独立设置升序或降序。\n\n" +
-                                        "可以把通用规则放在列表顶部，把更具体的规则放在底部；匹配更具体规则的物品最终会按照底部规则处理。\n\n" +
-                                        "换句话说，规则列表是一套软优先级系统，越靠下的规则优先级越高。";
+    private const string AdvancedTech = "SortaKinda evaluates sorting rules in a specific order, " +
+                                        "this allows you to define rules in such a way that you can have items that match multiple rules always end up in one specific section of your inventory.\n\n" +
+                                        "Rules are evaluated from the top of the list (where 'Unsorted' is), to the bottom of the list (where the add new rule button is), " +
+                                        "If an item would be allowed by multiple rules, the rule lowest in the list will get the item in the end.\n\n" +
+                                        "Within a single rule, you can also chain sort modes with 'Then by' to get multi-criteria ordering.\n" +
+                                        "For example: Item Type -> Item Id -> Item Level, with independent Asc/Desc at each step.\n\n" +
+                                        "You can use this characteristic of SortaKinda to define generalized sorting rules at the top of the list, and more specific sorting rules at the bottom of the list, " +
+                                        "any items that match the more specific rules at the bottom will have the items in the end.\n\n" +
+                                        "In other words, you can consider the order the rules are in to be a soft-priority system, where the rules on the bottom are more important.";
 }

@@ -1,15 +1,15 @@
 ﻿<Project Sdk="Dalamud.NET.Sdk/15.0.0">
     <PropertyGroup>
-        <Version>2.2.0.2</Version>
+        <Version>2.2.0.1</Version>
     </PropertyGroup>
 
     <PropertyGroup>
-        <Author>Star-Fish-C</Author>
-        <Name>SortaKinda 中文版</Name>
+        <Author>MidoriKami</Author>
+        <Name>SortaKinda</Name>
         <InternalName>sortakinda</InternalName>
-        <Punchline>高度可定制的自动背包整理工具</Punchline>
-        <Description>按照自定义规则整理并持续维护你的背包顺序</Description>
-        <RepoUrl>https://github.com/Star-Fish-C/SortaKinda</RepoUrl>
+        <Punchline>Total customization of your inventory</Punchline>
+        <Description>Sort your inventory however you want and keep it sorted</Description>
+        <RepoUrl>https://github.com/MidoriKami/SortaKinda</RepoUrl>
         <Tags>utility</Tags>
         <AcceptsFeedback>false</AcceptsFeedback>
     </PropertyGroup>

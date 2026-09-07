@@ -48,29 +48,29 @@ public class ToggleFilter(PropertyFilter filter, ToggleFilterState state = Toggl
 }
 
 public enum PropertyFilter {
-    [Description("不可交易")]
+    [Description("Untradable")]
     Untradable,
     
-    [Description("可染色")]
+    [Description("Dyeable")]
     Dyeable,
     
-    [Description("唯一")]
+    [Description("Unique")]
     Unique,
     
-    [Description("收藏品")]
+    [Description("Collectable")]
     Collectable,
     
-    [Description("可修理")]
+    [Description("Repairable")]
     Repairable,
 }
 
 public enum ToggleFilterState {
-    [Description("忽略")]
+    [Description("Ignored")]
     Ignored,
     
-    [Description("允许")]
+    [Description("Allow")]
     Allow,
     
-    [Description("禁止")]
+    [Description("Disallow")]
     Disallow,
 }

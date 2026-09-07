@@ -29,7 +29,7 @@ public class SortingRuleTooltipView(SortingRule sortingRule) {
             var itemFiltersString = GetAllowedItemsString();
             var sortModeString = string.Join(" → ", new[] { $"{sortingRule.SortMode.GetDescription()} ({sortingRule.Direction.GetDescription()})" }.Concat(sortingRule.AdditionalSortRules.Select(sortRule => $"{sortRule.Mode.GetDescription()} ({sortRule.Direction.GetDescription()})")));
 
-            ImGui.TextColored(KnownColor.Gray.Vector(), itemFiltersString.IsNullOrEmpty() ? "任意物品" : itemFiltersString);
+            ImGui.TextColored(KnownColor.Gray.Vector(), itemFiltersString.IsNullOrEmpty() ? "Any Item" : itemFiltersString);
             ImGui.TextColored(KnownColor.Gray.Vector(), sortModeString);
         }
 

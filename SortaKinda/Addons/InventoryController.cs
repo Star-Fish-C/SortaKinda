@@ -39,7 +39,7 @@ public unsafe class InventoryController : IDisposable {
 		sortButton = new CircleButtonNode {
 			Size = new Vector2(28.0f, 28.0f),
 			Position = new Vector2(19.0f, 414.0f),
-            TextTooltip = "SortaKinda：整理所有背包",
+			TextTooltip = "SortaKinda: Sort all Inventories",
 			IsVisible = true,
 			Icon = ButtonIcon.Sort,
 		};
